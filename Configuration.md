@@ -14,7 +14,7 @@ two searches on one page. You can force another name using :search_key options. 
 it when creating a new search object.
 
     # in controller:
-    @search = Log.search(params[:log_search, :search_key => :log_search)
+    @search = Log.search(params[:log_search], :search_key => :log_search)
 
     # in view:
     sort_link(@search) # this will read :search_key from @search object
