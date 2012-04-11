@@ -6,4 +6,4 @@ value using a wildcard query:
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
 
 Below is a list of the built-in predicates of Ransack. If you want to add your own, please
-see the [[Custom-Predicates]] page.
+see the [[Custom-Predicates|Custom Predicates]] page.
