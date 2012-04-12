@@ -1,2 +1,3 @@
-[[Configuration]]
-[[Basic-Searching|Basic Searching]]
+* [[Configuration]]
+* Searching
+** [[Basic Searching|Basic-Searching]]
