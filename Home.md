@@ -2,4 +2,4 @@ Ransack is a rewrite of [MetaSearch](http://metautonomo.us/projects/metasearch).
 
 * [[Configuration]] - Explains how to configure the configuration
 * Searching
-  * [[Basic-Searching|Basic]] - Detailed information about the basic search methods supported
+  * [[Basic|Basic-Searching]] - Detailed information about the basic search methods supported
