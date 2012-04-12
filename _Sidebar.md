@@ -1,1 +1,2 @@
-Experimenting with sidebars.
+[[Configuration]]
+[[Basic-Searching|Basic Searching]]
