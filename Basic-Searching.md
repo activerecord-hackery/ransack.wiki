@@ -51,14 +51,14 @@ The `lt` predicate returns all records where a field is less than a given value:
 
 **Opposite: `gt`**
 
-## lt\_eq
+## lteq
 
-The `lt_eq` predicate returns all records where a field is less than *or equal to* a given value:
+The `lteq` predicate returns all records where a field is less than *or equal to* a given value:
 
-    >> User.search(:age_lt_eq => 25).result.to_sql
+    >> User.search(:age_lteq => 25).result.to_sql
     => SELECT "users".* FROM "users" WHERE ("users"."age" <= 25)
 
-**Opposite: `gt_eq`**
+**Opposite: `gteq`**
 
 ## in
 
