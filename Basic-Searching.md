@@ -88,7 +88,7 @@ The `cont` predicate returns all records where a field contains a given value:
 The `start` predicate returns all records where a field begins with a given value:
 
     >> User.search(:first_name_start => "Rya").result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya')
+    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE 'Rya%')
 
 **Opposite: `not_start`**
 
@@ -97,7 +97,7 @@ The `start` predicate returns all records where a field begins with a given valu
 The `end` predicate returns all records where a field ends with a given value:
 
     >> User.search(:first_name_end => "Rya").result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE 'Rya%')
+    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya')
 
 **Opposite: `not_end`**
 
