@@ -17,5 +17,5 @@ it when creating a new search object.
     @search = Log.search(params[:log_search], :search_key => :log_search)
 
     # in view:
-    search_form_for @q_advanced, :as => :q_advanced
+    search_form_for @search, :as => :log_search
     sort_link(@search) # this will read :search_key from @search object
