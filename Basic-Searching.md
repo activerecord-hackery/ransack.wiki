@@ -7,6 +7,11 @@ match. For instance, the `cont` predicate will check to see if an attribute call
     >> User.search(:first_name_cont => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
 
+You can also combine predicates for OR queries: 
+
+    >> User.search(:first_name_or_last_name_cont => "Rya").result.to_sql
+    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%' 
+       OR "users"."last_name" LIKE '%Rya%')
 
 Below is a list of the built-in predicates of Ransack and their opposites. You may already
 be familiar with some of the predicates, as they also exist in the ARel library.
