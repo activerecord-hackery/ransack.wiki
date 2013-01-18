@@ -13,6 +13,11 @@ You can also combine predicates for OR queries:
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%' 
        OR "users"."last_name" LIKE '%Rya%')
 
+The syntax for OR queries on an associated model is not immediately obvious, but makes sense. Assuming a `User` `has_one` `Account` and the `Account` has `attributes` `foo` and `bar`:
+
+    >> User.search(:account_foo_or_account_bar => "val").result.to_sql
+    => SELECT "users".* FROM "users" INNER JOIN accounts ON accounts.user_id = users.id WHERE ("accounts.foo LIKE '%val%' OR accounts.bar LIKE '%val%')
+
 Below is a list of the built-in predicates of Ransack and their opposites. You may already
 be familiar with some of the predicates, as they also exist in the ARel library.
 
