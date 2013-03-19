@@ -1,5 +1,6 @@
 Ransack is a rewrite of [MetaSearch](http://metautonomo.us/projects/metasearch). While it supports many of the same features as MetaSearch, its underlying implementation differs greatly from MetaSearch and _backwards compatibility is not a design goal._
 
 * [[Configuration]] - How to configure ransack
+* [[Form Customization]] - How to configure forms
 * Searching
   * [[Basic|Basic-Searching]] - Detailed information on the basic search methods supported by ransack
