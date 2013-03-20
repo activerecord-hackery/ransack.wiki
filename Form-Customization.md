@@ -2,7 +2,8 @@ To change predicate labels I used i18n.
 
 en.yml
 
-`ransack:
+```
+ransack:
   asc: "ascending"
   desc: "descending"
   predicates:
@@ -12,14 +13,17 @@ en.yml
     end: "ends with"
     gt: "greater than"
     lt: "less than"
-    ...`
+    ...
+```
 There is also a possibility to change the names of attribute fields
 
-`attributes:
+```
+attributes:
   model_name:
     model_field1: "field name1"
     model_field2: "field name2"
-    ...`
+    ...
+```
 
 To limit the predicates in the predicate_select form helper you can pass an array as :only-option:
 
