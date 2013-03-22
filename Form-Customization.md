@@ -35,6 +35,8 @@ If you don't like the compounds (_any & _all) or don't even know what they are g
 
 You can also define the searchable attributes versus specifying the non-searchable ones like so:
 
-`def self.ransackable_attributes(auth_object = nil)
+```ruby
+def self.ransackable_attributes(auth_object = nil)
     %w( searchable_attribute_goes_here another_one_goes_here ... ) + _ransackers.keys
-end`
+end
+```
