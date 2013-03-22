@@ -1,4 +1,4 @@
 * [[Configuration]]
-  [[Form Customization]]
+* [[Form Customization]]
 * **Searching**
   * [[Basic Searching|Basic-Searching]]
