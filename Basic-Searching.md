@@ -24,7 +24,7 @@ be familiar with some of the predicates, as they also exist in the ARel library.
 If you want to add your own, please
 see the [[Custom-Predicates|Custom Predicates]] page.
 
-**Please note: any attempt to use a predicate for an attribute that does not exist will
+**Please note:** any attempt to use a predicate for an attribute that does not exist will
 *silently fail*. For instance, this will not work when there is no `name` attribute:
 
     >> User.search(:name_cont => "Rya").result.to_sql
