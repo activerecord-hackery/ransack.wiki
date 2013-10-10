@@ -93,6 +93,15 @@ The `cont` predicate returns all records where a field contains a given value:
 
 **Opposite: `not_cont`**
 
+## cont_any
+
+The `cont_any` predicate returns all records where a field contains any of given values:
+
+    >> User.search(:first_name_cont_any => ["Rya", "Lis"]).result.to_sql
+    => SELECT "users".* FROM "users"  WHERE (("users"."first_name" LIKE '%Rya%' OR "users"."first_name" LIKE '%Lis%'))
+
+**Opposite: `not_cont_any`**
+
 ## start
 
 The `start` predicate returns all records where a field begins with a given value:
