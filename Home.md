@@ -1,4 +1,4 @@
-Ransack is a rewrite of [MetaSearch](http://metautonomo.us/projects/metasearch). While it supports many of the same features as MetaSearch, its underlying implementation differs greatly from MetaSearch and _backwards compatibility is not a design goal._
+Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/meta_search). While it supports many of the same features as MetaSearch, its underlying implementation differs greatly from MetaSearch and _backwards compatibility is not a design goal._
 
 * [[Configuration]] - How to configure ransack
 * [[Custom Predicates]]
