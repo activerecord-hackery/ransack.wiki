@@ -15,7 +15,7 @@ ransack:
     lt: "less than"
     ...
 ```
-The names of attribute fields can also be changed:
+The names of attribute fields may also be changed:
 
 ```
 attributes:
