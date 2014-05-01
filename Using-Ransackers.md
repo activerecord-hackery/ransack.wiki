@@ -17,26 +17,7 @@ ransacker :reversed_name, formatter: proc { |v| v.reverse } do |parent|
 end
 ```
 
-### _2. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
-```
-ransacker :full_name do |parent|
-  Arel::Nodes::InfixOperation.new('||',
-    parent.table[:first_name], parent.table[:last_name])
-end
-
-ransacker :full_name do |parent|
-  Arel::Nodes::NamedFunction.new('concat_ws',
-    [' ', parent.table[:first_name], parent.table[:last_name]])
-end
-
-ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
-  Arel::Nodes::NamedFunction.new('LOWER',
-    [Arel::Nodes::NamedFunction.new('concat_ws',
-      [' ', parent.table[:first_name], parent.table[:last_name]])])
-end
-```
-
-### _3. Convert a user `string` input and a database `datetime` field to the same `date` format to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
+### _2. Convert a user `string` input and a database `datetime` field to the same `date` format to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
 
 ```
   ransacker :created_at do |parent|
@@ -59,6 +40,25 @@ Ransack.configure do |config|
     formatter: proc { |v| v.to_date },
     validator: proc { |v| v.present? },
     type: :string
+end
+```
+
+### _3. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
+```
+ransacker :full_name do |parent|
+  Arel::Nodes::InfixOperation.new('||',
+    parent.table[:first_name], parent.table[:last_name])
+end
+
+ransacker :full_name do |parent|
+  Arel::Nodes::NamedFunction.new('concat_ws',
+    [' ', parent.table[:first_name], parent.table[:last_name]])
+end
+
+ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
+  Arel::Nodes::NamedFunction.new('LOWER',
+    [Arel::Nodes::NamedFunction.new('concat_ws',
+      [' ', parent.table[:first_name], parent.table[:last_name]])])
 end
 ```
 
