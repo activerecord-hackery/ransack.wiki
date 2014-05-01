@@ -1,14 +1,10 @@
-The entire premise behind Ransack is to provide access to Arel predicate methods.
+The entire premise behind Ransack is to provide access to Arel predicate methods. **A ransacker can return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems from not understanding Arel.
 
-**A ransacker can return any Arel node that allows the usual predicate methods**.
-
-It's as easy as that. The difficulty some folks encounter is not from Ransack so much as not understanding Arel.
-
-Ransackers are not a cure-all. A fair number of use cases could be better solved with dedicated, indexed, database search fields (searched on with standard Ransack predicates), because they are faster and scale better than live converting/ransacking of data. ;)
+Ransackers are not a cure-all. A fair number of use cases could be better solved with a standard Ransack search on a dedicated, indexed, database search field, because it is faster and scales better than live converting/ransacking of data.
 
 Some examples of using Ransackers follow.
 
-Convert user query string to a date to find all records with a datetime field (here `created_at`) equal to that date :
+_Convert user query string to a date to find all records with a datetime field (here `created_at`) equal to that date :_
 
 model.rb
 ```
