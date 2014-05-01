@@ -2,15 +2,37 @@ The entire premise behind Ransack is to provide access to Arel predicate methods
 
 What is a `ransacker` method? **A `ransacker` can return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from _not understanding Arel_.
 
+Ransackers are placed in the model, usually as a `private` method.
+
 Ransackers are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, because it is faster, index-able, and scales better than converting/ransacking data on the fly.
 
 Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise, it's a good sign that there is probably a Better Way.
 
 ## Some examples of using Ransackers follow.
 
-### _1. Convert a user `string` input and a database `datetime` field to the same `date` format on the fly to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
+### _1. Search on the `name` field reversed:_
+```
+ransacker :reversed_name, :formatter => proc { |v| v.reverse } do |parent|
+  parent.table[:name]
+end
+```
 
-In your model:
+### _2. Search on a concatenated full name:_
+```
+ransacker :full_name do |parent|
+  Arel::Nodes::InfixOperation.new('||', parent.table[:first_name], parent.table[:last_name])
+end
+
+ransacker :full_name, :formatter => proc {|v| UnicodeUtils.downcase(v) } do |parent|
+  Arel::Nodes::NamedFunction.new('LOWER',
+    [Arel::Nodes::NamedFunction.new('concat_ws',
+      [' ', parent.table[:first_name], parent.table[:middle_name], parent.table[:last_name]]
+  )])
+end
+```
+
+### _3. Convert a user `string` input and a database `datetime` field to the same `date` format on the fly to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
+
 ```
   ransacker :created_at do |parent|
     Arel.sql('date(created_at)')
@@ -35,15 +57,15 @@ Ransack.configure do |config|
 end
 ```
 
-### _2. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
+### _4. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
-In your model (simple version, using PostgreSQL):
+Simple version, using PostgreSQL:
 ```
   ransacker :id do
     Arel.sql("to_char(id, '9999999')")
   end
 ```
-Here's a more complete version that adds the table name to avoid ambiguity and strips spaces from the input:
+A more complete version that adds the table name to avoid ambiguity and strips spaces from the input:
 ```
   ransacker :id do
     Arel.sql("regexp_replace(to_char(\"#{table_name}\".\"id\", '9999999'), ' ', '', 'g')")
