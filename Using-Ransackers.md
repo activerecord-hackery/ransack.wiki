@@ -12,7 +12,7 @@ Ransackers don't necessarily have to be the convoluted messes that are sometimes
 
 ### _1. Search on the `name` field reversed:_
 ```
-ransacker :reversed_name, :formatter => proc { |v| v.reverse } do |parent|
+ransacker :reversed_name, formatter: proc { |v| v.reverse } do |parent|
   parent.table[:name]
 end
 ```
@@ -20,10 +20,12 @@ end
 ### _2. Search on a concatenated full name:_
 ```
 ransacker :full_name do |parent|
-  Arel::Nodes::InfixOperation.new('||', parent.table[:first_name], parent.table[:last_name])
+  Arel::Nodes::InfixOperation.new(
+    '||', parent.table[:first_name], parent.table[:last_name]
+  )
 end
 
-ransacker :full_name, :formatter => proc { |v| v.mb_chars.downcase.to_s } do |parent|
+ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
   Arel::Nodes::NamedFunction.new('LOWER',
     [Arel::Nodes::NamedFunction.new('concat_ws',
       [' ', parent.table[:first_name], parent.table[:middle_name], parent.table[:last_name]]
