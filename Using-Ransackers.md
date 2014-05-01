@@ -16,6 +16,8 @@ In your model:
 In your view partial:
 ```
 <%= f.search_field :created_at_date_equals, placeholder: t(:date_format) %>
+...
+<%= sort_link(@search, :created_at, default_order: :desc) %>
 ```
 
 In `config/initializers/ransack.rb`:
@@ -29,6 +31,7 @@ Ransack.configure do |config|
 end
 ```
 
+
 _Convert an integer field to a string in order to be able to use the `cont` predicate to find all records where an integer field (a PostgreSQL `id` field in this example) contains an input string:_
 
 In your model:
@@ -38,4 +41,11 @@ In your model:
       "regexp_replace(to_char(\"#{table_name}\".\"id\", '99999'), ' ', '', 'g')"
       )
   end
+```
+
+In your view:
+```
+<%= f.search_field :id_cont, placeholder: 'Id' %>
+...
+<%= sort_link(@search, :id) %>
 ```
