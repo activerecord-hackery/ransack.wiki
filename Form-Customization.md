@@ -1,4 +1,4 @@
-To change predicate labels, use i18n:
+Predicate labels in forms may be specified with I18n:
 
 en.yml
 
