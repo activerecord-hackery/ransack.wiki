@@ -25,7 +25,7 @@ attributes:
     ...
 ```
 
-To limit the predicates in the predicate_select form helper, pass an array of predicates to be used with the `only` option:
+To limit the predicates in the predicate_select form helper, pass an array of permitted predicates with `only`:
 
 `<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null, :not_null] %>`
 
