@@ -17,23 +17,26 @@ ransacker :reversed_name, formatter: proc { |v| v.reverse } do |parent|
 end
 ```
 
-### _2. Search on a concatenated full name:_
+### _2. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
 ```
 ransacker :full_name do |parent|
-  Arel::Nodes::InfixOperation.new(
-    '||', parent.table[:first_name], parent.table[:last_name]
-  )
+  Arel::Nodes::InfixOperation.new('||',
+    parent.table[:first_name], parent.table[:last_name])
+end
+
+ransacker :full_name do |parent|
+  Arel::Nodes::NamedFunction.new('concat_ws',
+    [' ', parent.table[:first_name], parent.table[:last_name]])
 end
 
 ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
   Arel::Nodes::NamedFunction.new('LOWER',
     [Arel::Nodes::NamedFunction.new('concat_ws',
-      [' ', parent.table[:first_name], parent.table[:middle_name], parent.table[:last_name]]
-  )])
+      [' ', parent.table[:first_name], parent.table[:last_name]])])
 end
 ```
 
-### _3. Convert a user `string` input and a database `datetime` field to the same `date` format on the fly to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
+### _3. Convert a user `string` input and a database `datetime` field to the same `date` format to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
 
 ```
   ransacker :created_at do |parent|
@@ -59,7 +62,7 @@ Ransack.configure do |config|
 end
 ```
 
-### _4. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
+### _4. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
 Simple version, using PostgreSQL:
 ```
