@@ -43,26 +43,7 @@ Ransack.configure do |config|
 end
 ```
 
-### _3. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
-```
-ransacker :full_name do |parent|
-  Arel::Nodes::InfixOperation.new('||',
-    parent.table[:first_name], parent.table[:last_name])
-end
-
-ransacker :full_name do |parent|
-  Arel::Nodes::NamedFunction.new('concat_ws',
-    [' ', parent.table[:first_name], parent.table[:last_name]])
-end
-
-ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
-  Arel::Nodes::NamedFunction.new('LOWER',
-    [Arel::Nodes::NamedFunction.new('concat_ws',
-      [' ', parent.table[:first_name], parent.table[:last_name]])])
-end
-```
-
-### _4. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
+### _3. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
 Simple version, using PostgreSQL:
 ```
@@ -85,4 +66,23 @@ In your view:
 <%= f.search_field :id_cont, placeholder: 'Id' %>
 ...
 <%= sort_link(@search, :id) %>
+```
+
+### _4. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
+```
+ransacker :full_name do |parent|
+  Arel::Nodes::InfixOperation.new('||',
+    parent.table[:first_name], parent.table[:last_name])
+end
+
+ransacker :full_name do |parent|
+  Arel::Nodes::NamedFunction.new('concat_ws',
+    [' ', parent.table[:first_name], parent.table[:last_name]])
+end
+
+ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |parent|
+  Arel::Nodes::NamedFunction.new('LOWER',
+    [Arel::Nodes::NamedFunction.new('concat_ws',
+      [' ', parent.table[:first_name], parent.table[:last_name]])])
+end
 ```
