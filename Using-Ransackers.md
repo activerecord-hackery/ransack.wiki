@@ -6,7 +6,7 @@ Ransackers are not a cure-all. Many use cases can be better solved with a standa
 
 ## Some examples of using Ransackers follow.
 
-### _1. Convert a user query string to a date to find all records with a datetime field (`created_at` in this example) equal to that date :_
+### _1. Convert both a user `string` input and a database `datetime` field to the same `date` format to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
 
 In your model:
 ```
@@ -33,7 +33,7 @@ Ransack.configure do |config|
 end
 ```
 
-### _2. Convert an integer field to a string, in order to be able to use a `cont` predicate (instead of the usual `eq` which works with integers) to find all records where an integer field (a PostgreSQL `id` field in this example) **contains** an input string:_
+### _2. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works with integers) to find all records where an integer field (a PostgreSQL `id` field in this example) **contains** an input string:_
 
 In your model:
 ```
