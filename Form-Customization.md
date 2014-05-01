@@ -1,4 +1,4 @@
-To change predicate labels I used i18n.
+To change predicate labels, use i18n:
 
 en.yml
 
@@ -15,7 +15,7 @@ ransack:
     lt: "less than"
     ...
 ```
-There is also a possibility to change the names of attribute fields
+The names of attribute fields can also be changed:
 
 ```
 attributes:
@@ -25,15 +25,15 @@ attributes:
     ...
 ```
 
-To limit the predicates in the predicate_select form helper you can pass an array as :only-option:
+To limit the predicates in the predicate_select form helper, pass an array of predicates to be used with the `only` option:
 
 `<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null, :not_null] %>`
 
-If you don't like the compounds (_any & _all) or don't even know what they are good for (as I) you can also pass the :compounds-option:
+Compounds predicates (_any & _all) may be removed by passing the option `compounds: false`.
 
 `<%= f.predicate_select compounds: false %>`
 
-You can also define the searchable attributes versus specifying the non-searchable ones like so:
+Searchable attributes versus non-searchable ones may be specified as follows:
 
 ```ruby
 def self.ransackable_attributes(auth_object = nil)
