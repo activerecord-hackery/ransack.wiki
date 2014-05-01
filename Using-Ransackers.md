@@ -4,6 +4,8 @@ What is a `ransacker` method? **A `ransacker` can return any Arel node that allo
 
 Ransackers are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, because it is faster, index-able, and scales better than converting/ransacking data on the fly.
 
+Ransackers don't necessarily have to be the convoluted messes that are sometimes shown on StackOverflow. If they aren't fairly concise, it's a good sign that there is probably a Better Way.
+
 ## Some examples of using Ransackers follow.
 
 ### _1. Convert a user `string` input and a database `datetime` field to the same `date` format on the fly to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
