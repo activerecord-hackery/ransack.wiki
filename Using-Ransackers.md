@@ -33,7 +33,7 @@ Ransack.configure do |config|
 end
 ```
 
-### _2. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
+### _2. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
 In your model (simple version, using PostgreSQL):
 ```
