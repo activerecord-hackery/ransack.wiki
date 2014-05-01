@@ -6,7 +6,7 @@ Ransackers are not a cure-all. Many use cases can be better solved with a standa
 
 ## Some examples of using Ransackers follow.
 
-### _1. Convert user query string to a date to find all records with a datetime field (`created_at` in this example) equal to that date :_
+### _1. Convert a user query string to a date to find all records with a datetime field (`created_at` in this example) equal to that date :_
 
 In your model:
 ```
