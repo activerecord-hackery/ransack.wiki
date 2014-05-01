@@ -33,14 +33,18 @@ Ransack.configure do |config|
 end
 ```
 
-### _2. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works with integers) to find all records where an integer field (a PostgreSQL `id` field in this example) **contains** an input string:_
+### _2. Convert an `integer` database field to a `string` on the fly, in order to be able to use a `cont` predicate (instead of the usual `eq` which works with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
-In your model:
+In your model (simple version, using PostgreSQL):
 ```
   ransacker :id do
-    Arel.sql(
-      "regexp_replace(to_char(\"#{table_name}\".\"id\", '99999'), ' ', '', 'g')"
-      )
+    Arel.sql("to_char(id, '9999999')")
+  end
+```
+Full version with PostgreSQL that adds the table name to avoid ambiguity and strips spaces from the input:
+```
+  ransacker :id do
+    Arel.sql("regexp_replace(to_char(\"#{table_name}\".\"id\", '9999999'), ' ', '', 'g')")
   end
 ```
 
