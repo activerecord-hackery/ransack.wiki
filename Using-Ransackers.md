@@ -1,6 +1,6 @@
 The entire premise behind Ransack is to provide access to Arel predicate methods.
 
-What is a ransacker? **A ransacker can return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems from not from Ransack, but from not understanding Arel.
+What is a `ransacker` method? **A `ransacker` can return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems from not from Ransack, but from not understanding Arel.
 
 Ransackers are not a cure-all. A fair number of use cases could be better solved with a standard Ransack search on a dedicated, indexed, database search field, because it is faster and scales better than live converting/ransacking of data.
 
