@@ -70,7 +70,10 @@ Simple version, using PostgreSQL:
 A more complete version that adds the table name to avoid ambiguity and strips spaces from the input:
 ```
   ransacker :id do
-    Arel.sql("regexp_replace(to_char(\"#{table_name}\".\"id\", '9999999'), ' ', '', 'g')")
+    Arel.sql(
+      "regexp_replace(
+        to_char(\"#{table_name}\".\"id\", '9999999'), ' ', '', 'g')"
+    )
   end
 ```
 
