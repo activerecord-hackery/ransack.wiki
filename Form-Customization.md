@@ -29,7 +29,7 @@ To limit the predicates in the predicate_select form helper, pass an array of pe
 
 `<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null, :not_null] %>`
 
-Compounds predicates (_any & _all) may be removed by passing the option `compounds: false`.
+Compound predicates (_any & _all) may be removed by passing the option `compounds: false`.
 
 `<%= f.predicate_select compounds: false %>`
 
