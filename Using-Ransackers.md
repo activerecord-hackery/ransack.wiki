@@ -4,7 +4,7 @@ Ransackers are not a cure-all. A fair number of use cases could be better solved
 
 ### Some examples of using Ransackers follow.
 
-_Convert user query string to a date to find all records with a datetime field (here `created_at`) equal to that date :_
+_Convert user query string to a date to find all records with a datetime field (`created_at` in this example) equal to that date :_
 
 In your model:
 ```
@@ -27,4 +27,15 @@ Ransack.configure do |config|
     validator: proc { |v| v.present? },
     type: :string
 end
+```
+
+_Convert an integer field to a string in order to be able to use the `cont` predicate to find all records where an integer field (a PostgreSQL `id` field in this example) contains an input string:_
+
+In your model:
+```
+  ransacker :id do
+    Arel.sql(
+      "regexp_replace(to_char(\"#{table_name}\".\"id\", '99999'), ' ', '', 'g')"
+      )
+  end
 ```
