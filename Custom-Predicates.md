@@ -1,6 +1,8 @@
 If you'd like to add your own custom Ransack predicates:
 
 ```ruby
+# config/initializers/ransack.rb
+
 Ransack.configure do |config|
   config.add_predicate 'equals_diddly', # Name your predicate
     # What non-compound ARel predicate will it use? (eq, matches, etc)
