@@ -16,10 +16,10 @@ if there are two searches on one page. You can force another name using `:search
 be set when creating a new search object.
 
 ```ruby
-    # in controller:
+    # in the controller:
     @search = Log.search(params[:log_search], search_key: :log_search)
 
-    # in view:
+    # in the view:
     search_form_for @search, as: :log_search
     sort_link(@search) # this will read :search_key from @search object
 ```
