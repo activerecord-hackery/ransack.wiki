@@ -11,7 +11,7 @@ Ransackers don't necessarily have to be the convoluted messes that are sometimes
 ## Some examples of using Ransackers follow.
 
 ### _1. Search on the `name` field reversed:_
-```
+```ruby
 ransacker :reversed_name, formatter: proc { |v| v.reverse } do |parent|
   parent.table[:name]
 end
@@ -19,21 +19,21 @@ end
 
 ### _2. Convert a user `string` input and a database `datetime` field to the same `date` format to find all records with a `datetime` field (`created_at` in this example) equal to that date :_
 
-```
+```ruby
   ransacker :created_at do |parent|
     Arel.sql('date(created_at)')
   end
 ```
 
 In your view partial:
-```
+```erb
 <%= f.search_field :created_at_date_equals, placeholder: t(:date_format) %>
 ...
 <%= sort_link(@search, :created_at, default_order: :desc) %>
 ```
 
 In `config/initializers/ransack.rb`:
-```
+```ruby
 Ransack.configure do |config|
   config.add_predicate 'date_equals',
     arel_predicate: 'eq',
@@ -46,13 +46,13 @@ end
 ### _3. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
 Simple version, using PostgreSQL:
-```
+```ruby
   ransacker :id do
     Arel.sql("to_char(id, '9999999')")
   end
 ```
 A more complete version that adds the table name to avoid ambiguity and strips spaces from the input:
-```
+```ruby
   ransacker :id do
     Arel.sql(
       "regexp_replace(
@@ -62,14 +62,14 @@ A more complete version that adds the table name to avoid ambiguity and strips s
 ```
 
 In your view:
-```
+```erb
 <%= f.search_field :id_cont, placeholder: 'Id' %>
 ...
 <%= sort_link(@search, :id) %>
 ```
 
 ### _4. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
-```
+```ruby
 ransacker :full_name do |parent|
   Arel::Nodes::InfixOperation.new('||',
     parent.table[:first_name], parent.table[:last_name])
