@@ -18,8 +18,9 @@ be set when creating a new search object.
 ```ruby
 # in the controller:
 @search = Log.search(params[:log_search], search_key: :log_search)
-
-# in the view:
-search_form_for @search, as: :log_search
-sort_link(@search) # this will read :search_key from @search object
+```
+```erb
+in the view:
+<%= f.search_form_for @search, as: :log_search %>
+<%= sort_link(@search) %> # this will read :search_key from @search object
 ```
