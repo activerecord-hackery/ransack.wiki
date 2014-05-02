@@ -37,6 +37,6 @@ Searchable attributes versus non-searchable ones may be specified as follows:
 
 ```ruby
 def self.ransackable_attributes(auth_object = nil)
-  %w(searchable_attribute_goes_here another_one_goes_here ...) + _ransackers.keys
+  %w(searchable_attribute_1 searchable_attribute_2 ...) + _ransackers.keys
 end
 ```
