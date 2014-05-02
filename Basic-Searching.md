@@ -4,19 +4,24 @@ Predicates are used within Ransack search queries to determine what information 
 match. For instance, the `cont` predicate will check to see if an attribute called
 "first_name" contains a value using a wildcard query:
 
+```ruby
     >> User.search(:first_name_cont => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
+```
 
 You can also combine predicates for OR queries: 
-
+```ruby
     >> User.search(:first_name_or_last_name_cont => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%' 
        OR "users"."last_name" LIKE '%Rya%')
+```
 
 The syntax for OR queries on an associated model is not immediately obvious, but makes sense. Assuming a `User` `has_one` `Account` and the `Account` has `attributes` `foo` and `bar`:
 
+```ruby
     >> User.search(:account_foo_or_account_bar => "val").result.to_sql
     => SELECT "users".* FROM "users" INNER JOIN accounts ON accounts.user_id = users.id WHERE ("accounts.foo LIKE '%val%' OR accounts.bar LIKE '%val%')
+```
 
 Below is a list of the built-in predicates of Ransack and their opposites. You may already
 be familiar with some of the predicates, as they also exist in the ARel library.
@@ -27,15 +32,19 @@ see the [[Custom-Predicates|Custom Predicates]] page.
 **Please note:** any attempt to use a predicate for an attribute that does not exist will
 *silently fail*. For instance, this will not work when there is no `name` attribute:
 
+```ruby
     >> User.search(:name_cont => "Rya").result.to_sql
     => "SELECT "users".* FROM "users"
+```
 
-## eq
+## eq (equals)
 
 The `eq` predicate returns all records where a field is *exactly* equal to a given value:
 
+```ruby
     >> User.search(:first_name_eq => "Ryan").result.to_sql
     => SELECT "users".* FROM "users" WHERE "users"."first_name" = 'Ryan'
+```
 
 **Opposite: `not_eq`**
 
@@ -43,44 +52,53 @@ The `eq` predicate returns all records where a field is *exactly* equal to a giv
 
 The `matches` predicate returns all records where a field is like a given value:
 
-
+```ruby
     >> User.search(:first_name_matches => "Ryan").result.to_sql
     => SELECT "users".* FROM "users" WHERE ("users"."first_name" LIKE 'Ryan')
+```
 
 **Opposite: `does_not_match`**
 
 *Note: If you want to do wildcard matching, you may be looking for the `cont`/`not_cont`
 predicates instead.
 
-## lt
+## lt (less than)
 
 The `lt` predicate returns all records where a field is less than a given value:
 
+```ruby
     >> User.search(:age_lt => 25).result.to_sql
     => SELECT "users".* FROM "users" WHERE ("users"."age" < 25)
+```
 
-**Opposite: `gt`**
+**Opposite: `gt` (greater than)**
 
-## lteq
+## lteq (less than or equal to)
 
 The `lteq` predicate returns all records where a field is less than *or equal to* a given value:
 
+```ruby
     >> User.search(:age_lteq => 25).result.to_sql
     => SELECT "users".* FROM "users" WHERE ("users"."age" <= 25)
+```
 
-**Opposite: `gteq`**
+**Opposite: `gteq` (greater than or equal to)**
 
 ## in
 
 The `in` predicate returns all records where a field is within a specified list:
 
+```ruby
     >> User.search(:age_in => 20..25).result.to_sql
     => SELECT "users".* FROM "users" WHERE "users"."age" IN (20, 21, 22, 23, 24, 25)
+```
 
 It can also take an array:
 
+```ruby
     >> User.search(:age_in => [20, 21, 22, 23, 24, 25]).result.to_sql
     => SELECT "users".* FROM "users" WHERE "users"."age" IN (20, 21, 22, 23, 24, 25)
+```
 
 **Opposite: `not_in`**
 
@@ -88,35 +106,43 @@ It can also take an array:
 
 The `cont` predicate returns all records where a field contains a given value:
 
+```ruby
     >> User.search(:first_name_cont => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
+```
 
 **Opposite: `not_cont`**
 
-## cont_any
+## cont_any (contains any)
 
 The `cont_any` predicate returns all records where a field contains any of given values:
 
+```ruby
     >> User.search(:first_name_cont_any => ["Rya", "Lis"]).result.to_sql
     => SELECT "users".* FROM "users"  WHERE (("users"."first_name" LIKE '%Rya%' OR "users"."first_name" LIKE '%Lis%'))
+```
 
 **Opposite: `not_cont_any`**
 
-## start
+## start (starts with)
 
 The `start` predicate returns all records where a field begins with a given value:
 
+```ruby
     >> User.search(:first_name_start => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE 'Rya%')
+```
 
 **Opposite: `not_start`**
 
-## end
+## end (ends with)
 
 The `end` predicate returns all records where a field ends with a given value:
 
+```ruby
     >> User.search(:first_name_end => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya')
+```
 
 **Opposite: `not_end`**
 
@@ -126,8 +152,10 @@ The `true` predicate returns all records where a field is true. The "1" indicate
 to Ransack that you indeed want to check the truthiness of this field. The other truthy
 values are 'true', 'TRUE', 't' or 'T'.
 
+```ruby
     >> User.search(:awesome_true => "1").result.to_sql
     => SELECT "users".* FROM "users"  WHERE ("users"."awesome" = 't')
+```
 
 *Note: different database systems use different values to represent truth. In the above
 example, we are using SQLite3.*
@@ -139,8 +167,10 @@ example, we are using SQLite3.*
 The `present` predicate returns all records where a field is present (not null and not a
 blank string).
 
+```ruby
     >> User.search(:first_name_present => "1")
     => SELECT "users".* FROM "users"  WHERE (("users"."first_name" IS NOT NULL AND "users"."first_name" != ''))
+```
 
 **Opposite: `blank`**
 
@@ -148,7 +178,9 @@ blank string).
 
 The `null` predicate returns all records where a field is null:
 
+```ruby
     >> User.search(:first_name_null => 1).result.to_sql
     => SELECT "users".* FROM "users"  WHERE "users"."first_name" IS NULL
+```
 
 **Opposite: `not_null`**
