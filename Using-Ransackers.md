@@ -1,8 +1,10 @@
-"The entire premise behind Ransack is to provide access to Arel predicate methods. What is a `ransacker` method? **A ransacker can return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from _not understanding Arel_." -- Ernie Miller, creator of Ransack
+The entire premise behind Ransack is to provide access to Arel predicate methods.
 
-Ransacker methods enable **live search customization via Arel** and are placed in the model, usually as a `private` method.
+A `ransacker` method can **return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from not understanding Arel.
 
-Ransackers are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, because it is faster, index-able, and scales better than converting/ransacking data on the fly.
+Ransacker methods enable search customization via Arel and are placed in the model, usually as a `private` method.
+
+Ransackers are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, which is faster, index-able, and scales better than converting/ransacking data on the fly.
 
 Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise, it's a good sign that there is probably a Better Way.
 
@@ -84,3 +86,5 @@ ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |paren
       [' ', parent.table[:first_name], parent.table[:last_name]])])
 end
 ```
+
+Please feel free to contribute further code examples!
