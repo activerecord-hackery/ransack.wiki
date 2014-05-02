@@ -1,4 +1,4 @@
-You can configure ransack. The best place to put configuration is in an initializer, called `config/initializers/ransack.rb`, containing code such as this:
+Ransack can be easily configured. The best place to put configuration is in an initializer at `config/initializers/ransack.rb`, containing code such as:
 
 ```ruby
   Ransack.configure do |config|
