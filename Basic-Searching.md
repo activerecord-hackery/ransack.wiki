@@ -1,4 +1,4 @@
-The primary method of searching in Ransack is by using what's known as *predicates*.
+The primary method of searching in Ransack is by using what is known as *predicates*.
 
 Predicates are used within Ransack search queries to determine what information to
 match. For instance, the `cont` predicate will check to see if an attribute called
