@@ -1,4 +1,4 @@
-To specify a default sort order in a controller do something like this:
+To specify a default sort order in a controller, do something like this:
 
 ```ruby
     @search = Post.search(params[:q])
