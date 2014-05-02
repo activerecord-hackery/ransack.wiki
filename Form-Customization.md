@@ -27,9 +27,9 @@ attributes:
 
 To limit the predicates in the predicate_select form helper, pass an array of permitted predicates with `only`:
 
-`<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null, :not_null] %>`
+`<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null] %>`
 
-Compound predicates (_any & _all) may be removed by passing the option `compounds: false`.
+Compound predicates (`_any` & `_all`) may be removed by passing the option `compounds: false`.
 
 `<%= f.predicate_select compounds: false %>`
 
@@ -37,6 +37,6 @@ Searchable attributes versus non-searchable ones may be specified as follows:
 
 ```ruby
 def self.ransackable_attributes(auth_object = nil)
-    %w( searchable_attribute_goes_here another_one_goes_here ... ) + _ransackers.keys
+  %w( searchable_attribute_goes_here another_one_goes_here ... ) + _ransackers.keys
 end
 ```
