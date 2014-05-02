@@ -1,8 +1,8 @@
 Predicate labels in forms may be specified with I18n:
 
-en.yml
 
-```
+```yml
+# locales/en.yml
 ransack:
   asc: "ascending"
   desc: "descending"
@@ -17,7 +17,8 @@ ransack:
 ```
 The names of attribute fields may also be changed:
 
-```
+```yml
+# locales/en.yml
 attributes:
   model_name:
     model_field1: "field name1"
@@ -25,13 +26,17 @@ attributes:
     ...
 ```
 
-To limit the predicates in the predicate_select form helper, pass an array of permitted predicates with `only`:
+To limit the predicates in the `predicate_select` form helper in a view template, pass an array of permitted predicates with `only`:
 
-`<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null] %>`
+```erb
+<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null] %>
+````
 
 Compound predicates (`_any` & `_all`) may be removed by passing the option `compounds: false`.
 
-`<%= f.predicate_select compounds: false %>`
+````erb
+<%= f.predicate_select compounds: false %>
+```
 
 Searchable attributes versus non-searchable ones may be specified as follows:
 
