@@ -1,4 +1,4 @@
-Predicate labels in forms may be specified with I18n:
+Predicate labels in forms may be specified with I18n in a translation file:
 
 
 ```yml
