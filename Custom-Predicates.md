@@ -6,10 +6,10 @@ Ransack.configure do |config|
     # What non-compound ARel predicate will it use? (eq, matches, etc)
     arel_predicate: 'eq',
     # Format incoming values as you see fit. (Default: Don't do formatting)
-    formatter: proc {|v| "#{v}-diddly"},
+    formatter: proc { |v| "#{v}-diddly" },
     # Validate a value. An "invalid" value won't be used in a search.
     # Below is default.
-    validator: proc {|v| v.present?},
+    validator: proc { |v| v.present? },
     # Should compounds be created? Will use the compound (any/all) version
     # of the arel_predicate to create a corresponding any/all version of
     # your predicate. (Default: true)
