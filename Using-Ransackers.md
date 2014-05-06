@@ -52,7 +52,7 @@ ransacker :link_type do |parent|
   Arel::Nodes::InfixOperation.new('->', parent.table[:properties], 'link_type')
 end
 ```
-Now if I search with a parameter `link_type_eq` in a collection select with options like 'twitter', 'facebook', etc, it'll run a query like:
+Now if I search with a parameter `link_type_eq` in a collection select with options like 'twitter', 'facebook', etc, and the user selects 'twitter', Ransack will run a query like:
 ```
 SELECT * FROM "foos" WHERE "foos"."properties" -> 'link_type' = 'twitter';
 ```
