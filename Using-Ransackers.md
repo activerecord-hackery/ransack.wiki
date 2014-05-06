@@ -44,7 +44,7 @@ Ransack.configure do |config|
 end
 ```
 
-### _3. Search for a key in an hstore column. This example shows searching in an hstore column called `properties` for records containing a key called `link_type`:_
+### _3. Search for a key in an hstore column (in this example, searching an hstore column called `properties` for records containing a key called `link_type`):_
 
 ```ruby
 # in the model:
