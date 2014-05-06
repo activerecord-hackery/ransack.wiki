@@ -44,7 +44,20 @@ Ransack.configure do |config|
 end
 ```
 
-### _3. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
+### _3. Search for a key in an hstore column. This example shows searching in an hstore column called `properties` for records containing a key called `link_type`:_
+
+```ruby
+# in the model:
+  ransacker :link_type do |parent|    
+    Arel::Nodes::InfixOperation.new('->', parent.table[:properties], 'link_type')
+  end
+```
+Now if I search with a parameter `link_type_eq` in a collection select with options like 'twitter', 'facebook', etc, it'll run a query like:
+```
+SELECT * FROM "foos" WHERE "foos"."properties" -> 'link_type' = 'twitter';
+```
+
+### _4. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
 Simple version, using PostgreSQL:
 ```ruby
@@ -69,7 +82,7 @@ in the view:
 <%= sort_link(@search, :id) %>
 ```
 
-### _4. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
+### _5. Search on a concatenated full name from `first_name` and `last_name` (several examples):_
 ```ruby
 # in the model:
 ransacker :full_name do |parent|
