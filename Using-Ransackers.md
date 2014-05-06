@@ -48,9 +48,9 @@ end
 
 ```ruby
 # in the model:
-  ransacker :link_type do |parent|    
-    Arel::Nodes::InfixOperation.new('->', parent.table[:properties], 'link_type')
-  end
+ransacker :link_type do |parent|    
+  Arel::Nodes::InfixOperation.new('->', parent.table[:properties], 'link_type')
+end
 ```
 Now if I search with a parameter `link_type_eq` in a collection select with options like 'twitter', 'facebook', etc, it'll run a query like:
 ```
