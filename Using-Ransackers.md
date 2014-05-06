@@ -6,7 +6,7 @@ Ransacker methods enable search customization and are placed in the model, usual
 
 Ransackers are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, which is faster, index-able, and scales better than converting/ransacking data on the fly.
 
-Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise, it's a good sign that there is probably a Better Way.
+Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise, or don't use Arel, it's a good sign that there is probably a Better Way.
 
 ## Some examples of using Ransackers follow.
 
