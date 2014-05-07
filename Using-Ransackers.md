@@ -103,5 +103,3 @@ end
 ```
 
 Please feel free to contribute further code examples!
-
-[here in the wiki](wiki/Using-Ransackers)
