@@ -72,7 +72,7 @@ ransacker :id do
   Arel.sql("CONVERT(#{table_name}.id, CHAR(8))")
 end
 ```
-A more complete version in PostgresQL that adds the table name to avoid ambiguity and strips spaces from the input:
+A more complete version (using PostgreSQL) that adds the table name to avoid ambiguity and strips spaces from the input:
 ```ruby
 ransacker :id do
   Arel.sql(
