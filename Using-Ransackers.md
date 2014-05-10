@@ -66,7 +66,13 @@ ransacker :id do
   Arel.sql("to_char(id, '9999999')")
 end
 ```
-A more complete version that adds the table name to avoid ambiguity and strips spaces from the input:
+and the same, using MySQL:
+```ruby
+ransacker :id do
+  Arel.sql("CONVERT(#{table_name}.id, CHAR(8))")
+end
+```
+A more complete version in PostgresQL that adds the table name to avoid ambiguity and strips spaces from the input:
 ```ruby
 ransacker :id do
   Arel.sql(
@@ -75,8 +81,8 @@ ransacker :id do
   )
 end
 ```
+In the view, for all 3 versions:
 ```erb
-in the view:
 <%= f.search_field :id_cont, placeholder: 'Id' %>
 ...
 <%= sort_link(@search, :id) %>
