@@ -2,10 +2,8 @@ Ransack can be easily configured. The best place to put configuration is in an i
 
 ```ruby
 Ransack.configure do |config|
-  config.search_key = :query
-  # Changes default search parameter key name
-  # default is :q, this can be however overridden on
-  # ransack search creation.
+  config.search_key = :query                  # Changes default search parameter key name. Default is :q
+  config.ignore_unknown_conditions = false    # Don't raise errors for unknown conditions. Default is true
 end
 ```
 
