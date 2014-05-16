@@ -7,9 +7,9 @@ Ransack.configure do |config|
   # Default key name is :q
   config.search_key = :query
 
-  # Don't raise errors for unknown conditions.
-  # Default is true (raise if query contains an unknown predicate or attribute).
-  config.ignore_unknown_conditions = false
+  # Don't raise errors if a query contains an unknown predicate or attribute.
+  # Default is false (raise error on unknown conditions).
+  config.ignore_unknown_conditions = true
 
 end
 ```
