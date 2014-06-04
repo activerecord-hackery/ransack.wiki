@@ -27,7 +27,7 @@ ransacker :created_at do
 end
 ```
 ```erb
-# in the view:
+in the view:
 <%= f.search_field(
   :created_at_date_equals, placeholder: t(:date_format)
   ) %>
