@@ -28,7 +28,9 @@ end
 ```
 ```erb
 in the view:
-<%= f.search_field :created_at_date_equals, placeholder: t(:date_format) %>
+<%= f.search_field(
+  :created_at_date_equals, placeholder: t(:date_format)
+  ) %>
 ...
 <%= sort_link(@search, :created_at, default_order: :desc) %>
 ```
