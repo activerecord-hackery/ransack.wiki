@@ -6,6 +6,7 @@ shared_context = Ransack::Context.for(Person)
 search_parents = Person.search(
   { parent_name_eq: "A" }, context: shared_context
 )
+
 search_children = Person.search(
   { children_name_eq: "B" }, context: shared_context
 )
