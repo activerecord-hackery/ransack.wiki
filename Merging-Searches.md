@@ -3,24 +3,32 @@ To find records that match multiple searches, it's possible to merge all the ran
 ```ruby
 shared_context = Ransack::Context.for(Person)
 
-search_parents = Person.search({parent_name_eq: "A"}, context: shared_context)
-search_children = Person.search({children_name_eq: "B"}, context: shared_context)
+search_parents = Person.search(
+  { parent_name_eq: "A" }, context: shared_context
+)
+search_children = Person.search(
+  { children_name_eq: "B" }, context: shared_context
+)
 
 shared_conditions = [search_parents, search_children].map { |search|
   Ransack::Visitor.new.accept(search.base)
 }
 
-Person.joins(shared_context.join_sources).where(shared_conditions.reduce(&:or)).to_sql
+Person.joins(shared_context.join_sources)
+  .where(shared_conditions.reduce(&:or))
+  .to_sql
 ```
 Produces:
 ```sql
 SELECT "people".* 
 FROM "people" 
 LEFT OUTER JOIN "people" "parents_people" 
-    ON "parents_people"."id" = "people"."parent_id" 
+  ON "parents_people"."id" = "people"."parent_id" 
 LEFT OUTER JOIN "people" "children_people" 
-    ON "children_people"."parent_id" = "people"."id" 
-WHERE (("parents_people"."name" = 'A' OR "children_people"."name" = 'B'))
+  ON "children_people"."parent_id" = "people"."id" 
+WHERE (
+  ("parents_people"."name" = 'A' OR "children_people"."name" = 'B')
+  )
 ORDER BY "people"."id" DESC
 ```
 
