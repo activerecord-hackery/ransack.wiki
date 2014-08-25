@@ -126,16 +126,16 @@ The `cont_any` predicate returns all records where a field contains any of given
 
 **Opposite: `not_cont_any`**
 
-## icont
+## i_cont
 
-The `icont` predicate returns all records where a field contains a given value and ignores case:
+The `i_cont` case-insensitive predicate returns all records where a field contains a given value and ignores case:
 
 ```ruby
-    >> User.search(:first_name_icont => "Rya").result.to_sql
+    >> User.search(:first_name_i_cont => "Rya").result.to_sql
     => SELECT "users".* FROM "users"  WHERE (UPPER("users"."first_name") LIKE UPPER('%Rya%'))
 ```
 
-**Opposite: `inot_cont`**
+**Opposite: `i_not_cont`**
 
 ## start (starts with)
 
