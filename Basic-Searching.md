@@ -173,7 +173,20 @@ values are 'true', 'TRUE', 't' or 'T'.
 *Note: different database systems use different values to represent truth. In the above
 example, we are using SQLite3.*
 
-**Opposite: `false`**
+**Opposite: `not_true`**
+
+## false
+
+The `false` predicate returns all records where a field is false.
+
+```ruby
+    >> User.search(:awesome_false => "1").result.to_sql
+    => SELECT "users".* FROM "users"  WHERE ("users"."awesome" = 'f')
+```
+
+**Opposite: `not_false`**
+
+*Note: the `false` predicate may be considered the opposite of the `true` predicate if the field does not contain null values.*
 
 ## present
 
