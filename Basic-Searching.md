@@ -60,7 +60,7 @@ The `matches` predicate returns all records where a field is like a given value:
 **Opposite: `does_not_match`**
 
 *Note: If you want to do wildcard matching, you may be looking for the `cont`/`not_cont`
-predicates instead.
+predicates instead.*
 
 ## lt (less than)
 
