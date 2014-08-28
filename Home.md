@@ -4,7 +4,7 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
 * [[Custom Predicates]]
 * [[Form Customization]] - How to configure forms
 * Searching
-  * [[Basic|Basic-Searching]] - Detailed information on the basic search methods supported by ransack
+  * [[Basic-Searching]] - Detailed information about Ransack's main search methods
   * [[Sorting in the Controller]] - Specify a default sort order
   * [[Using Ransackers]] - Adding custom search functionality via access to ARel predicates
   * [[Merging Searches]] - Filtering across multiple searches in a single query
