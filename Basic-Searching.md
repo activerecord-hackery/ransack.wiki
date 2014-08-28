@@ -153,7 +153,7 @@ The `end` predicate returns all records where a field ends with a given value:
 
 ```ruby
     >> User.search(first_name_end: 'yan').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya')
+    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%yan')
 ```
 
 **Opposite: `not_end`**
