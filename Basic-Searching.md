@@ -125,7 +125,7 @@ The `cont_any` predicate returns all records where a field contains any of given
 **Opposite: `not_cont_any`**
 
 
-## i_cont (this is work-in-progress, please don't use the `i_cont` or `i_not_ ont` predicates yet)
+## i_cont (work-in-progress, don't use yet)
 
 The `i_cont` case-insensitive predicate returns all records where a field contains a given value and ignores case:
 
