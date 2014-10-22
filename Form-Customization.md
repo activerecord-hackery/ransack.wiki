@@ -1,35 +1,46 @@
-Predicate labels in forms may be specified with I18n in a translation file:
-
+Predicate and attribute labels in forms may be specified with I18n in a translation file:
 
 ```yml
 # locales/en.yml
-ransack:
-  asc: "ascending"
-  desc: "descending"
-  predicates:
-    cont: "contains"
-    not_cont: "not contains"
-    start: "starts with"
-    end: "ends with"
-    gt: "greater than"
-    lt: "less than"
-    ...
+en:
+  ransack:
+    asc: ascending
+    desc: descending
+    predicates:
+      cont: contains
+      not_cont: not contains
+      start: starts with
+      end: ends with
+      gt: greater than
+      lt: less than
+    attributes:
+      person:
+        name: Full Name
+      article:
+        title: Article Title
+        body: Main Content
 ```
-The names of attribute fields may also be changed:
+The names of attribute fields may also be changed globally or under activerecord:
 
 ```yml
 # locales/en.yml
-attributes:
-  model_name:
-    model_field1: "field name1"
-    model_field2: "field name2"
-    ...
+en:
+  attributes:
+    model_name:
+      model_field1: field name1
+      model_field2: field name2
+  activerecord:
+    attributes:
+      namespace/article:
+        title: AR Namespaced Title
+      namespace_article:
+        title: Old Ransack Namespaced Title
 ```
 
 To limit the predicates in the `predicate_select` form helper in a view template, pass an array of permitted predicates with `only`:
 
 ```erb
-<%= f.predicate_select only: [:cont, :not_cont, :eq, :not_eq, :blank, :null] %>
+<%= f.predicate_select only: %i(cont not_cont eq not_eq blank null) %>
 ````
 
 Compound predicates (`_any` & `_all`) may be removed by passing the option `compounds: false`.
