@@ -1,4 +1,4 @@
-Predicate and attribute labels in forms may be specified with I18n in a translation file:
+Predicate and attribute labels in forms may be specified with I18n in a translation file (see the locale files in `Lib::Ransack::Locale` for more examples):
 
 ```yml
 # locales/en.yml
