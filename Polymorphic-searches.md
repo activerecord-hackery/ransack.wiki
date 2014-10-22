@@ -20,7 +20,9 @@ Normally (without polymorphic relationship) you would be able to search as per b
 
 However when this is searched you will get the following error
 
-`ActiveRecord::EagerLoadPolymorphicError: Can not eagerly load the polymorphic association :locatable`
+```
+ActiveRecord::EagerLoadPolymorphicError: Can not eagerly load the polymorphic association :locatable
+```
 
 In order to search for locations by house number when the relationship is polymorphic you have to specify the type of records you will be searching and construct your search as below:
 
