@@ -8,7 +8,7 @@ Given two models
   has_one :location, as: :locatable
  end
 ```
-````class Location < ActiveRecord::Base
+```class Location < ActiveRecord::Base
   belongs_to :locatable, polymorphic: true
  end
 ````
