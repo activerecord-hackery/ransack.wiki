@@ -4,14 +4,15 @@ For example:
 
 Given two models
 
-```class House < ActiveRecord::Base
-  has_one :location, as: :locatable
- end
 ```
-```class Location < ActiveRecord::Base
+class House < ActiveRecord::Base
+  has_one :location, as: :locatable
+end
+
+class Location < ActiveRecord::Base
   belongs_to :locatable, polymorphic: true
- end
-````
+end
+```
 
 Normally (without polymorphic relationship) you would be able to search as per below:
 
