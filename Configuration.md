@@ -17,10 +17,12 @@ end
 ## Custom search parameter key name
 
 Sometimes there are situations when the default search parameter name cannot be used, for instance,
-if there are two searches on one page. Another name may be set using the `search_key` option with Ransack's `ransack` and `search` methods in the controller and the `@search_form_for` method in the view.
+if there are two searches on one page. Another name may be set using the `search_key` option in the `ransack` or `search` methods in the controller, and in the `@search_form_for` method in the view.
 
 ```ruby
 # in the controller:
+@search = Log.ransack(params[:log_search], search_key: :log_search)
+# or
 @search = Log.search(params[:log_search], search_key: :log_search)
 ```
 ```erb
