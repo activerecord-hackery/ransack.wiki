@@ -28,5 +28,5 @@ if there are two searches on one page. Another name may be set using the `search
 ```erb
 in the view:
 <%= f.search_form_for @search, as: :log_search %>
-<%= sort_link(@search) %> # this will read :search_key from @search object
+<%= sort_link(@search) %>
 ```
