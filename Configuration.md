@@ -1,4 +1,4 @@
-Ransack can be easily configured. The best place to put configuration is in an initializer at `config/initializers/ransack.rb`, containing code such as:
+Ransack may be easily configured. The best place to put configuration is in an initializer file at `config/initializers/ransack.rb`, containing code such as:
 
 ```ruby
 Ransack.configure do |config|
@@ -17,8 +17,7 @@ end
 ## Custom search parameter key name
 
 Sometimes there are situations when the default search parameter name cannot be used, for instance
-if there were two searches on one page. Another name can be set using the `search_key` option. It should
-be set when creating a new search object.
+if there are two searches on one page. Another name may be set using the `search_key` option with Ransack's `ransack` and `search` methods in the controller and the `@search_form_for` method in the view.
 
 ```ruby
 # in the controller:
