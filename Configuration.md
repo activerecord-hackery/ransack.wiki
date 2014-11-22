@@ -16,7 +16,7 @@ end
 
 ## Custom search parameter key name
 
-Sometimes there are situations when the default search parameter name cannot be used, for instance
+Sometimes there are situations when the default search parameter name cannot be used, for instance,
 if there are two searches on one page. Another name may be set using the `search_key` option with Ransack's `ransack` and `search` methods in the controller and the `@search_form_for` method in the view.
 
 ```ruby
