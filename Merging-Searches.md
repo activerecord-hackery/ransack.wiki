@@ -3,11 +3,11 @@ To find records that match multiple searches, it's possible to merge all the ran
 ```ruby
 shared_context = Ransack::Context.for(Person)
 
-search_parents = Person.search(
+search_parents = Person.ransack(
   { parent_name_eq: "A" }, context: shared_context
 )
 
-search_children = Person.search(
+search_children = Person.ransack(
   { children_name_eq: "B" }, context: shared_context
 )
 
