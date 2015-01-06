@@ -10,7 +10,9 @@ you can do something like this:
 Multiple sorts can be set by:
 
 ```ruby
+  @search = Post.ransack(params[:q])
   if @search.sorts.empty?
     @search.sorts = ['name asc', 'created_at desc']
   end
+  @posts = @search.result.paginate(page: params[:page], per_page: 20)
 ```
