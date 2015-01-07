@@ -98,6 +98,17 @@ ransacker :full_name do |parent|
     parent.table[:first_name], parent.table[:last_name])
 end
 
+# Arel >= 6 now requires you to quote the string as follows:
+
+ransacker :full_name do |parent|
+  Arel::Nodes::InfixOperation.new('||',
+    Are::Nodes::InfixOperation.new('||',
+      parent.table[:firstname], Arel::Nodes.build_quoted(' ')
+    ),
+    parent.table[:lastname]
+  )
+end
+
 ransacker :full_name do |parent|
   Arel::Nodes::NamedFunction.new('concat_ws',
     [' ', parent.table[:first_name], parent.table[:last_name]])
