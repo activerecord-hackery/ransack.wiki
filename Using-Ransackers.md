@@ -106,7 +106,8 @@ ransacker :full_name do |parent|
   )
 end
 
-# Arel >= 6 now requires you to quote the string as follows:
+# Issue: Arel >= 6 requires the separator ' ' string in the previous example
+# to be quoted, as follows:
 ransacker :full_name do |parent|
   Arel::Nodes::InfixOperation.new('||',
     Are::Nodes::InfixOperation.new('||',
