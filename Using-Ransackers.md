@@ -98,14 +98,21 @@ ransacker :full_name do |parent|
     parent.table[:first_name], parent.table[:last_name])
 end
 
-# Arel >= 6 now requires you to quote the string as follows:
+# or, to insert a space between `first_name` and `last_name`:
+ransacker :full_name do |parent|
+  Arel::Nodes::InfixOperation.new('||',
+    Arel::Nodes::InfixOperation.new('||', parent.table[:first_name], ' '),
+    parent.table[:last_name]
+  )
+end
 
+# Arel >= 6 now requires you to quote the string as follows:
 ransacker :full_name do |parent|
   Arel::Nodes::InfixOperation.new('||',
     Are::Nodes::InfixOperation.new('||',
-      parent.table[:firstname], Arel::Nodes.build_quoted(' ')
+      parent.table[:first_name], Arel::Nodes.build_quoted(' ')
     ),
-    parent.table[:lastname]
+    parent.table[:last_name]
   )
 end
 
