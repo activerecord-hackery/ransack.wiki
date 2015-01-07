@@ -105,9 +105,8 @@ ransacker :full_name do |parent|
     parent.table[:last_name]
   )
 end
-
-# Issue: Arel >= 6 requires the separator ' ' string in the previous example
-# to be quoted, as follows:
+# Caveat: with Arel >= 6 the separator ' ' string in the
+# preceding example needs to be quoted as follows:
 ransacker :full_name do |parent|
   Arel::Nodes::InfixOperation.new('||',
     Are::Nodes::InfixOperation.new('||',
