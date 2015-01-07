@@ -101,7 +101,9 @@ end
 # or, to insert a space between `first_name` and `last_name`:
 ransacker :full_name do |parent|
   Arel::Nodes::InfixOperation.new('||',
-    Arel::Nodes::InfixOperation.new('||', parent.table[:first_name], ' '),
+    Arel::Nodes::InfixOperation.new('||',
+      parent.table[:first_name], ' '
+    ),
     parent.table[:last_name]
   )
 end
