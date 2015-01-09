@@ -48,10 +48,16 @@ end
 
 ### _3. Search for a key in an hstore column (in this example, searching an hstore column called `properties` for records containing a key called `link_type`):_
 
+For anything up to and including Rails 4.1, add this to your model
 ```ruby
-# in the model:
 ransacker :link_type do |parent|    
   Arel::Nodes::InfixOperation.new('->', parent.table[:properties], 'link_type')
+end
+```
+When using Rails 4.2+ (Arel 6.0+), wrap the value in a `build_quoted` call
+```ruby
+ransacker :link_type do |parent|    
+  Arel::Nodes::InfixOperation.new('->', parent.table[:properties], Arel::Nodes.build_quoted('link_type'))
 end
 ```
 In the view, with a search on `link_type_eq` using a collection select (for example with options like 'twitter', 'facebook', etc.), if the user selects 'twitter', Ransack will run a query like:
