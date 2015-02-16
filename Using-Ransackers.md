@@ -136,18 +136,4 @@ ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |paren
 end
 ```
 
-### _6. Search on the `birth_date` database field (datetime) from an age value (integer or string):_
- If your table has a birth_date (datetime) column and no age (integer) column, but you want to be able to search with age numbers, you can use this simple ransacker! It simply converts an `integer` or `string` search value to a `datetime` in order to be able to use ages in number format instead of date_time (it's simpler for an API client!).
-
-```ruby
-# in the model:
-ransacker :age, formatter: proc { |v| v.to_i.years.ago } do |parent|
-  parent.table[:birth_date]
-end
-```
-Use it
-```ruby
-User.ransack { age_gt: 18 }
-```
-
 Please feel free to contribute further code examples!
