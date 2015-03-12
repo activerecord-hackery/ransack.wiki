@@ -141,7 +141,8 @@ Arguments may be passed to a ransacker method via `ransacker_args`:
 ```ruby
 
 class Person
-  ransacker :with_passed_arguments, args: [:parent, :ransacker_args] do |parent, args|
+  ransacker :title_of_persons_articles_with_article_length_between,
+  args: [:parent, :ransacker_args] do |parent, args|
     min, max = args
     sql = <<-SQL
       (SELECT title FROM articles
@@ -157,7 +158,10 @@ end
 Person.ransack(
   c: [{
     a: {
-      '0' => { name: 'with_passed_arguments', ransacker_args: [10, 100] }
+      '0' => {
+        name: 'title_of_persons_articles_with_article_length_between',
+        ransacker_args: [10, 100]
+      }
     },
     p: 'cont',
     v: ['Rails has been released']
