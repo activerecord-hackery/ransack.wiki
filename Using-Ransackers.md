@@ -136,4 +136,35 @@ ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |paren
 end
 ```
 
+### _6. Passing arguments to ransacker:_
+```ruby
+
+class Person
+  ransacker :with_passed_arguments, args: [:parent, :ransacker_args] do |parent, args|
+    min_body, max_body = args
+    sql = <<-SQL
+      (SELECT title
+         FROM articles
+        WHERE articles.person_id = people.id
+          AND CHAR_LENGTH(articles.body) BETWEEN #{min_body} AND #{max_body}
+      )
+    SQL
+    Arel.sql(sql.squish)
+  end
+end
+
+# Usage
+Person.ransack(
+  c: [{
+    a: {
+      '0' => {
+        name: 'with_passed_arguments', ransacker_args: [10, 100]
+      }
+    },
+    p: 'cont',
+    v: ['Rails has been released']
+  }]
+)
+```
+
 Please feel free to contribute further code examples!
