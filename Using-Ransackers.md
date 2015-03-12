@@ -1,12 +1,12 @@
-The entire premise behind Ransack is to provide access to Arel predicate methods.
+The premise behind Ransack is to provide access to Arel predicate methods.
 
 A `ransacker` method can **return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from _not understanding Arel_. More information about Arel may be found [here](https://github.com/rails/arel/blob/master/README.markdown).
 
-Ransacker methods enable search customization and are placed in the model, usually as a `private` method.
+Ransacker methods enable search customization and are placed in the model, usually as a `private` method. Arguments may be passed to a ransacker method via `ransacker_args` (see Example #6 below).
 
-Ransackers are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, which is faster, index-able, and scales better than converting/ransacking data on the fly.
+Ransackers, like scopes, are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, which is faster, index-able, and scales better than converting/ransacking data on the fly.
 
-Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise or don't use Arel, it's a good sign that there is probably a Better Way.
+Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise or don't use Arel, it's a good sign that there is probably a better way.
 
 ## Some examples of using Ransackers follow.
 
@@ -136,17 +136,17 @@ ransacker :full_name, formatter: proc { |v| v.mb_chars.downcase.to_s } do |paren
 end
 ```
 
-### _6. Passing arguments to ransacker:_
+### _6. Passing arguments to a ransacker:_
+Arguments may be passed to a ransacker method via `ransacker_args`:
 ```ruby
 
 class Person
   ransacker :with_passed_arguments, args: [:parent, :ransacker_args] do |parent, args|
-    min_body, max_body = args
+    min, max = args
     sql = <<-SQL
-      (SELECT title
-         FROM articles
+      (SELECT title FROM articles
         WHERE articles.person_id = people.id
-          AND CHAR_LENGTH(articles.body) BETWEEN #{min_body} AND #{max_body}
+          AND CHAR_LENGTH(articles.body) BETWEEN #{min} AND #{max}
       )
     SQL
     Arel.sql(sql.squish)
@@ -157,9 +157,7 @@ end
 Person.ransack(
   c: [{
     a: {
-      '0' => {
-        name: 'with_passed_arguments', ransacker_args: [10, 100]
-      }
+      '0' => { name: 'with_passed_arguments', ransacker_args: [10, 100] }
     },
     p: 'cont',
     v: ['Rails has been released']
