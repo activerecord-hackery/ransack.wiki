@@ -144,7 +144,7 @@ class Person
   ransacker :author_max_title_of_article_where_body_length_between,
   args: [:parent, :ransacker_args] do |parent, args|
     min, max = args
-    sql = <<-SQL
+    query = <<-SQL
       (SELECT MAX(articles.title)
          FROM articles
         WHERE articles.person_id = people.id
@@ -152,7 +152,7 @@ class Person
         GROUP BY articles.person_id
       )
     SQL
-    Arel.sql(sql.squish)
+    Arel.sql(query)
   end
 end
 
@@ -166,9 +166,19 @@ Person.ransack(
       }
     },
     p: 'cont',
-    v: ['Rails has been released']
+    v: ['Ransackers can take arguments']
   }]
 )
+
+=> SELECT "people".* FROM "people" WHERE (
+     (SELECT MAX(articles.title)
+        FROM articles
+       WHERE articles.person_id = people.id
+         AND CHAR_LENGTH(articles.body) BETWEEN 10 AND 100
+       GROUP BY articles.person_id
+     )
+   LIKE '%Ransackers can take arguments%')
+   ORDER BY "people"."id" DESC
 ```
 
 Please feel free to contribute further code examples!
