@@ -181,4 +181,25 @@ Person.ransack(
    ORDER BY "people"."id" DESC
 ```
 
+### _7. Adding the attribute values associated with a column name to a searchable attribute in a dropdown options (instead of a traditional column name coming from a table). This is useful if using an associated table which is acting as a join table between a parent table and domain table. This will cache the data as the selections:_
+
+Simple version, using PostgreSQL:
+```ruby
+# in the model:
+name_array = Model.all.map {|each_object| each_object.name}
+
+  name_array.each do |ground|
+    ransacker ground.to_sym do |parent|
+      Arel::Nodes::InfixOperation.new('AND',
+        Arel::Nodes::InfixOperation.new('=', parent.table[:gor_name], ground),
+        parent.table[:status])
+    end
+  end
+
+# This will not include the column names in the dropdown
+  def self.ransackable_attributes(auth_object = nil)
+    %w() + _ransackers.keys
+  end
+```
+
 Please feel free to contribute further code examples!
