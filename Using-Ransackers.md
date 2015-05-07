@@ -6,7 +6,7 @@ Ransacker methods enable search customization and are placed in the model. Argum
 
 Ransackers, like scopes, are not a cure-all. Many use cases can be better solved with a standard Ransack search on a dedicated database search field, which is faster, index-able, and scales better than converting/ransacking data on the fly.
 
-Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on the internet. If they aren't fairly concise or don't use Arel, it's a good sign that there is probably a better way.
+Ransackers don't necessarily have to be the convoluted messes that are sometimes seen on Stack Overflow. If they aren't fairly concise or don't use Arel, it's a sign that there might be a better way.
 
 ## Some examples of using Ransackers follow.
 
@@ -185,7 +185,7 @@ Person.ransack(
 
 ```ruby
 # in the model:
-name_array = Model.all.map {|each_object| each_object.name}
+name_array = Model.pluck(:name)
 
 name_array.each do |ground|
   ransacker ground.to_sym do |parent|
