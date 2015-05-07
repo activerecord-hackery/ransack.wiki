@@ -185,9 +185,7 @@ Person.ransack(
 
 ```ruby
 # in the model:
-name_array = Model.pluck(:name)
-
-name_array.each do |ground|
+Model.pluck(:name).each do |ground|
   ransacker ground.to_sym do |parent|
     Arel::Nodes::InfixOperation.new('AND',
       Arel::Nodes::InfixOperation.new('=', parent.table[:gor_name], ground),
