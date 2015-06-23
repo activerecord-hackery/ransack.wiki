@@ -199,4 +199,20 @@ def self.ransackable_attributes(auth_object = nil)
 end
 ```
 
+### _8. Testing for the existence of a row in another table via a join:_
+
+```ruby
+# in the model:
+ransacker :price_exists do |parent|
+  # SQL syntax for PostgreSQL -- others may differ
+  # This returns boolean true or false
+  Arel.sql("(select exists (select 1 from prices where prices.book_id = books.id))")
+end
+```
+
+In the view
+```haml
+  %td= f.select :price_exists_true, [["Any", 2], ["No", 0], ["Yes", 1]]
+```
+
 Please feel free to contribute further code examples!
