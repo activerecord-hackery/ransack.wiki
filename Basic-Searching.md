@@ -57,6 +57,8 @@ The `matches` predicate returns all records where a field is like a given value:
     => SELECT "users".* FROM "users" WHERE ("users"."first_name" LIKE 'Ryan')
 ```
 
+On Postgres, the case-insensitive ILIKE will be used.
+
 **Opposite: `does_not_match`**
 
 *Note: If you want to do wildcard matching, you may be looking for the `cont`/`not_cont`
