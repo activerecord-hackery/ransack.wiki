@@ -1,6 +1,6 @@
 The premise behind Ransack is to provide access to Arel predicate methods.
 
-A `ransacker` method can **return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from _not understanding Arel_. More information about Arel may be found [here](https://github.com/rails/arel/blob/master/README.markdown).
+A `ransacker` method can **return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from _not understanding Arel_. More information about Arel may be found [here](https://github.com/rails/arel/blob/master/README.markdown) and [here](http://jpospisil.com/2014/06/16/the-definitive-guide-to-arel-the-sql-manager-for-ruby.html).
 
 Ransacker methods enable search customization and are placed in the model. Arguments may be passed to a ransacker method via `ransacker_args` (see Example #6 below).
 
