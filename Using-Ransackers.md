@@ -148,7 +148,7 @@ class Person
       (SELECT MAX(articles.title)
          FROM articles
         WHERE articles.person_id = people.id
-          AND CHAR_LENGTH(articles.body) BETWEEN #{min} AND #{max}
+          AND CHAR_LENGTH(articles.body) BETWEEN #{min.to_i} AND #{max.to_i}
         GROUP BY articles.person_id
       )
     SQL
