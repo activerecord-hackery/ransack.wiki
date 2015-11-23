@@ -46,6 +46,15 @@ Ransack.configure do |config|
 end
 ```
 
+#### 2.1 
+It seems to be engouh to change the model only, but don't forget to define the type that will returned as well. 
+
+```ruby
+# in the model:
+ransacker :created_at, type: :date do
+  Arel.sql('date(created_at)')
+end
+```
 ### _3. Search for a key in an hstore column (in this example, searching an hstore column called `properties` for records containing a key called `link_type`):_
 
 For anything up to and including Rails 4.1, add this to your model
