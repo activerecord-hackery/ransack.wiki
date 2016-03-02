@@ -117,7 +117,7 @@ The `cont` predicate returns all records where a field contains a given value:
 
 ## cont_any (contains any)
 
-The `cont_any` predicate returns all records where a field contains any of given values:
+The `cont_any` predicate returns all records where a field contains any of the given values:
 
 ```ruby
     >> User.ransack(first_name_cont_any: %w(Rya Lis)).result.to_sql
@@ -125,6 +125,18 @@ The `cont_any` predicate returns all records where a field contains any of given
 ```
 
 **Opposite: `not_cont_any`**
+
+
+## cont_all (contains all)
+
+The `cont_all` predicate returns all records where a field contains all of the given values:
+
+```ruby
+    >> User.ransack(city_cont_all: %w(Grand Rapids)).result.to_sql
+    => SELECT "users".* FROM "users"  WHERE (("users"."city" LIKE '%Grand%' AND "users"."city" LIKE '%Rapids%'))
+```
+
+**Opposite: `not_cont_all`**
 
 
 ## i_cont (work-in-progress, don't use yet)
