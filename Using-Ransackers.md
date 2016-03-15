@@ -47,7 +47,7 @@ end
 ```
 
 #### 2.1 
-It seems to be engouh to change the model only, but don't forget to define the type that will returned as well. 
+It seems to be enough to change the model only, but don't forget to define the type that will returned as well. 
 
 ```ruby
 # in the model:
