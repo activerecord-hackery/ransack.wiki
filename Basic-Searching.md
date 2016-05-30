@@ -5,22 +5,22 @@ match. For instance, the `cont` predicate will check to see if an attribute call
 "first_name" contains a value using a wildcard query:
 
 ```ruby
-    >> User.ransack(first_name_cont: 'Rya').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
+>> User.ransack(first_name_cont: 'Rya').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
 ```
 
 You can also combine predicates for OR queries: 
 ```ruby
-    >> User.ransack(first_name_or_last_name_cont: 'Rya').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%' 
-       OR "users"."last_name" LIKE '%Rya%')
+>> User.ransack(first_name_or_last_name_cont: 'Rya').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%' 
+   OR "users"."last_name" LIKE '%Rya%')
 ```
 
 The syntax for `OR` queries on an associated model is not immediately obvious, but makes sense. Assuming a `User` `has_one` `Account` and the `Account` has `attributes` `foo` and `bar`:
 
 ```ruby
-    >> User.ransack(account_foo_or_account_bar: 'val').result.to_sql
-    => SELECT "users".* FROM "users" INNER JOIN accounts ON accounts.user_id = users.id WHERE ("accounts.foo LIKE '%val%' OR accounts.bar LIKE '%val%')
+>> User.ransack(account_foo_or_account_bar: 'val').result.to_sql
+=> SELECT "users".* FROM "users" INNER JOIN accounts ON accounts.user_id = users.id WHERE ("accounts.foo LIKE '%val%' OR accounts.bar LIKE '%val%')
 ```
 
 Below is a list of the built-in predicates of Ransack and their opposites. You may already
@@ -33,8 +33,8 @@ see the [[Custom-Predicates|Custom Predicates]] page.
 *silently fail*. For instance, this will not work when there is no `name` attribute:
 
 ```ruby
-    >> User.ransack(name_cont: 'Rya').result.to_sql
-    => "SELECT "users".* FROM "users"
+>> User.ransack(name_cont: 'Rya').result.to_sql
+=> "SELECT "users".* FROM "users"
 ```
 
 ## eq (equals)
@@ -42,8 +42,8 @@ see the [[Custom-Predicates|Custom Predicates]] page.
 The `eq` predicate returns all records where a field is *exactly* equal to a given value:
 
 ```ruby
-    >> User.ransack(first_name_eq: 'Ryan').result.to_sql
-    => SELECT "users".* FROM "users" WHERE "users"."first_name" = 'Ryan'
+>> User.ransack(first_name_eq: 'Ryan').result.to_sql
+=> SELECT "users".* FROM "users" WHERE "users"."first_name" = 'Ryan'
 ```
 
 **Opposite: `not_eq`**
@@ -53,8 +53,8 @@ The `eq` predicate returns all records where a field is *exactly* equal to a giv
 The `matches` predicate returns all records where a field is like a given value:
 
 ```ruby
-    >> User.ransack(first_name_matches: 'Ryan').result.to_sql
-    => SELECT "users".* FROM "users" WHERE ("users"."first_name" LIKE 'Ryan')
+>> User.ransack(first_name_matches: 'Ryan').result.to_sql
+=> SELECT "users".* FROM "users" WHERE ("users"."first_name" LIKE 'Ryan')
 ```
 
 On Postgres, the case-insensitive ILIKE will be used.
@@ -69,8 +69,8 @@ predicates instead.*
 The `lt` predicate returns all records where a field is less than a given value:
 
 ```ruby
-    >> User.ransack(age_lt: 25).result.to_sql
-    => SELECT "users".* FROM "users" WHERE ("users"."age" < 25)
+>> User.ransack(age_lt: 25).result.to_sql
+=> SELECT "users".* FROM "users" WHERE ("users"."age" < 25)
 ```
 
 **Opposite: `gt` (greater than)**
@@ -80,8 +80,8 @@ The `lt` predicate returns all records where a field is less than a given value:
 The `lteq` predicate returns all records where a field is less than *or equal to* a given value:
 
 ```ruby
-    >> User.ransack(age_lteq: 25).result.to_sql
-    => SELECT "users".* FROM "users" WHERE ("users"."age" <= 25)
+>> User.ransack(age_lteq: 25).result.to_sql
+=> SELECT "users".* FROM "users" WHERE ("users"."age" <= 25)
 ```
 
 **Opposite: `gteq` (greater than or equal to)**
@@ -91,15 +91,15 @@ The `lteq` predicate returns all records where a field is less than *or equal to
 The `in` predicate returns all records where a field is within a specified list:
 
 ```ruby
-    >> User.ransack(age_in: 20..25).result.to_sql
-    => SELECT "users".* FROM "users" WHERE "users"."age" IN (20, 21, 22, 23, 24, 25)
+>> User.ransack(age_in: 20..25).result.to_sql
+=> SELECT "users".* FROM "users" WHERE "users"."age" IN (20, 21, 22, 23, 24, 25)
 ```
 
 It can also take an array:
 
 ```ruby
-    >> User.ransack(age_in: [20, 21, 22, 23, 24, 25]).result.to_sql
-    => SELECT "users".* FROM "users" WHERE "users"."age" IN (20, 21, 22, 23, 24, 25)
+>> User.ransack(age_in: [20, 21, 22, 23, 24, 25]).result.to_sql
+=> SELECT "users".* FROM "users" WHERE "users"."age" IN (20, 21, 22, 23, 24, 25)
 ```
 
 **Opposite: `not_in`**
@@ -109,8 +109,8 @@ It can also take an array:
 The `cont` predicate returns all records where a field contains a given value:
 
 ```ruby
-    >> User.ransack(first_name_cont: 'Rya').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
+>> User.ransack(first_name_cont: 'Rya').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%Rya%')
 ```
 
 **Opposite: `not_cont`**
@@ -120,8 +120,8 @@ The `cont` predicate returns all records where a field contains a given value:
 The `cont_any` predicate returns all records where a field contains any of the given values:
 
 ```ruby
-    >> User.ransack(first_name_cont_any: %w(Rya Lis)).result.to_sql
-    => SELECT "users".* FROM "users"  WHERE (("users"."first_name" LIKE '%Rya%' OR "users"."first_name" LIKE '%Lis%'))
+>> User.ransack(first_name_cont_any: %w(Rya Lis)).result.to_sql
+=> SELECT "users".* FROM "users"  WHERE (("users"."first_name" LIKE '%Rya%' OR "users"."first_name" LIKE '%Lis%'))
 ```
 
 **Opposite: `not_cont_any`**
@@ -132,8 +132,8 @@ The `cont_any` predicate returns all records where a field contains any of the g
 The `cont_all` predicate returns all records where a field contains all of the given values:
 
 ```ruby
-    >> User.ransack(city_cont_all: %w(Grand Rapids)).result.to_sql
-    => SELECT "users".* FROM "users"  WHERE (("users"."city" LIKE '%Grand%' AND "users"."city" LIKE '%Rapids%'))
+>> User.ransack(city_cont_all: %w(Grand Rapids)).result.to_sql
+=> SELECT "users".* FROM "users"  WHERE (("users"."city" LIKE '%Grand%' AND "users"."city" LIKE '%Rapids%'))
 ```
 
 **Opposite: `not_cont_all`**
@@ -144,8 +144,8 @@ The `cont_all` predicate returns all records where a field contains all of the g
 The `i_cont` case-insensitive predicate returns all records where a field contains a given value and ignores case:
 
 ```ruby
-    >> User.ransack(first_name_i_cont: 'Rya').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE (UPPER("users"."first_name") LIKE UPPER('%Rya%'))
+>> User.ransack(first_name_i_cont: 'Rya').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE (UPPER("users"."first_name") LIKE UPPER('%Rya%'))
 ```
 
 **Opposite: `i_not_cont`**
@@ -155,8 +155,8 @@ The `i_cont` case-insensitive predicate returns all records where a field contai
 The `start` predicate returns all records where a field begins with a given value:
 
 ```ruby
-    >> User.ransack(first_name_start: 'Rya').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE 'Rya%')
+>> User.ransack(first_name_start: 'Rya').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE 'Rya%')
 ```
 
 **Opposite: `not_start`**
@@ -166,8 +166,8 @@ The `start` predicate returns all records where a field begins with a given valu
 The `end` predicate returns all records where a field ends with a given value:
 
 ```ruby
-    >> User.ransack(first_name_end: 'yan').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%yan')
+>> User.ransack(first_name_end: 'yan').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."first_name" LIKE '%yan')
 ```
 
 **Opposite: `not_end`**
@@ -179,8 +179,8 @@ to Ransack that you indeed want to check the truthiness of this field. The other
 values are 'true', 'TRUE', 't' or 'T'.
 
 ```ruby
-    >> User.ransack(awesome_true: '1').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."awesome" = 't')
+>> User.ransack(awesome_true: '1').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."awesome" = 't')
 ```
 
 *Note: different database systems use different values to represent truth. In the above
@@ -193,8 +193,8 @@ example, we are using SQLite3.*
 The `false` predicate returns all records where a field is false.
 
 ```ruby
-    >> User.ransack(awesome_false: '1').result.to_sql
-    => SELECT "users".* FROM "users"  WHERE ("users"."awesome" = 'f')
+>> User.ransack(awesome_false: '1').result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ("users"."awesome" = 'f')
 ```
 
 **Opposite: `not_false`**
@@ -207,8 +207,8 @@ The `present` predicate returns all records where a field is present (not null a
 blank string).
 
 ```ruby
-    >> User.ransack(first_name_present: '1')
-    => SELECT "users".* FROM "users"  WHERE (("users"."first_name" IS NOT NULL AND "users"."first_name" != ''))
+>> User.ransack(first_name_present: '1')
+=> SELECT "users".* FROM "users"  WHERE (("users"."first_name" IS NOT NULL AND "users"."first_name" != ''))
 ```
 
 **Opposite: `blank`**
@@ -218,8 +218,8 @@ blank string).
 The `null` predicate returns all records where a field is null:
 
 ```ruby
-    >> User.ransack(first_name_null: 1).result.to_sql
-    => SELECT "users".* FROM "users"  WHERE "users"."first_name" IS NULL
+>> User.ransack(first_name_null: 1).result.to_sql
+=> SELECT "users".* FROM "users"  WHERE "users"."first_name" IS NULL
 ```
 
 **Opposite: `not_null`**
