@@ -207,7 +207,7 @@ The `present` predicate returns all records where a field is present (not null a
 blank string).
 
 ```ruby
->> User.ransack(first_name_present: '1')
+>> User.ransack(first_name_present: '1').result.to_sql
 => SELECT "users".* FROM "users"  WHERE (("users"."first_name" IS NOT NULL AND "users"."first_name" != ''))
 ```
 
