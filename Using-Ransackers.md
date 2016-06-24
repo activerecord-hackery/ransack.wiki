@@ -167,15 +167,15 @@ end
 
 # Usage
 Person.ransack(
-  c: [{
-    a: {
+  conditions: [{
+    attributes: {
       '0' => {
         name: 'author_max_title_of_article_where_body_length_between',
         ransacker_args: [10, 100]
       }
     },
-    p: 'cont',
-    v: ['Ransackers can take arguments']
+    predicate_name: 'cont',
+    values: ['Ransackers can take arguments']
   }]
 )
 
