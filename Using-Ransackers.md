@@ -224,7 +224,7 @@ In the view
   %td= f.select :price_exists_true, [["Any", 2], ["No", 0], ["Yes", 1]]
 ```
 
-### 9. Performing a query on an association with a differing class name:
+### _9. Performing a query on an association with a differing class name:_
 
 Say we have a model "SalesAccount", which represents a relationship between two users,
 one being designated as a "sales_rep". We want to query SalesAccounts by
@@ -245,7 +245,7 @@ class SalesAccount < ActiveRecord::Base
 
 In the view:
 ```erb
-<%= f.search_field :sales_rep_name_start, class: 'form-control inline-block' %>
+<%= f.search_field :sales_rep_name_start %>
 ```
 
 Please feel free to contribute further code examples!
