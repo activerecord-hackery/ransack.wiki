@@ -239,7 +239,7 @@ class SalesAccount < ActiveRecord::Base
 # in the controller:
   # The line below would lead to errors thrown later if not for the
   # "joins(:sales_reps)".
-  @q = SalesAccount.includes(:user).joins(:sales_reps).ransack(params[:q])
+  @q = SalesAccount.includes(:user).joins(:sales_rep).ransack(params[:q])
   @sales_accounts = @q.result(distict: true)
 ```
 
