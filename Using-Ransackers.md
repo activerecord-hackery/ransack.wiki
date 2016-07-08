@@ -224,7 +224,7 @@ In the view
   %td= f.select :price_exists_true, [["Any", 2], ["No", 0], ["Yes", 1]]
 ```
 
-### _9. Performing a query on an attribute of an association with a non-standard class name:
+### 9. Performing a query on an association with a differing class name:
 
 Say we have a model "SalesAccount", which represents a relationship between two users,
 one being designated as a "sales_rep". We want to query SalesAccounts by
