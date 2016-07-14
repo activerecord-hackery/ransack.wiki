@@ -21,3 +21,4 @@ Ransack.configure do |config|
     type: :string
 end
 ```
+You can check all Arel predicates [here](http://www.rubydoc.info/github/rails/arel/master/Arel/Predications).
