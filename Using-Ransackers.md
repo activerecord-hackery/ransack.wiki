@@ -1,6 +1,6 @@
 The premise behind Ransack is to provide access to Arel predicate methods.
 
-A `ransacker` method can **return any Arel node that allows the usual predicate methods**. It's as easy as that. The difficulty some people encounter with using ransackers stems not from Ransack, but from _not understanding Arel_.
+A `ransacker` method can **return any Arel node that allows the usual predicate methods**. Custom `ransacker`s are an expert feature, and require a thorough understanding of Arel.
 
 Here are some resources for more information about Arel:
 
