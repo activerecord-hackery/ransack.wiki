@@ -205,6 +205,7 @@ Model.pluck(:name).each do |ground|
     Arel::Nodes::InfixOperation.new('AND',
       Arel::Nodes::InfixOperation.new('=', parent.table[:gor_name], ground),
       parent.table[:status]
+    )
   end
 end
 
