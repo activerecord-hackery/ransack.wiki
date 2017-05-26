@@ -41,11 +41,11 @@ To limit the predicates in the `predicate_select` form helper in a view template
 
 ```erb
 <%= f.predicate_select only: %i(cont not_cont eq not_eq blank null) %>
-````
+```
 
 Compound predicates (`_any` & `_all`) may be removed by passing the option `compounds: false`.
 
-````erb
+```erb
 <%= f.predicate_select compounds: false %>
 ```
 
