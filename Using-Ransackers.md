@@ -247,7 +247,7 @@ class SalesAccount < ActiveRecord::Base
   # The line below would lead to errors thrown later if not for the
   # "joins(:sales_reps)".
   @q = SalesAccount.includes(:user).joins(:sales_rep).ransack(params[:q])
-  @sales_accounts = @q.result(distict: true)
+  @sales_accounts = @q.result(distinct: true)
 ```
 
 In the view:
