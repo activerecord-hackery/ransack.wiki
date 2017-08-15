@@ -3,6 +3,7 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
 * [[Configuration]] - How to configure ransack
 * [[Custom Predicates]]
 * [[Form Customization]] - How to configure forms
+* [Saving Queries](https://techbrownbags.wordpress.com/2015/02/18/rails-save-ransack-search-queries/)
 * Searching
   * [[Basic Searching]] - Detailed information about Ransack's main search methods
   * [[Sorting in the Controller]] - Specify a default sort order
