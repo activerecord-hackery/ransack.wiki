@@ -257,4 +257,20 @@ In the view:
 <%= f.search_field :sales_rep_name_start %>
 ```
 
+### _10. Search for a translated value in a jsonb column:_
+
+This will work with any `jsonb` data type. In this case I have a column translated with [Mobility](https://github.com/shioyama/mobility) called `name` with the value `{'en': "Hello", 'es': "Hola"}`.
+
+```ruby
+ransacker :name do |parent|    
+  Arel::Nodes::InfixOperation.new('->>', parent.table[:name], Arel::Nodes.build_quoted(Mobility.locale))
+end
+```
+
+_If using Rails 4.1 or under, remove the `build_quoted` call._
+
+You can then search for `name_eq` or `name_cont` and it will do the proper SQL.
+
+***
+
 Please feel free to contribute further code examples!
