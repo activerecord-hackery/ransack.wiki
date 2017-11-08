@@ -73,7 +73,7 @@ The `lt` predicate returns all records where a field is less than a given value:
 => SELECT "users".* FROM "users" WHERE ("users"."age" < 25)
 ```
 
-**Opposite: `gt` (greater than)**
+**Opposite: `gteq` (greater than or equal to)**
 
 ## lteq (less than or equal to)
 
@@ -84,7 +84,7 @@ The `lteq` predicate returns all records where a field is less than *or equal to
 => SELECT "users".* FROM "users" WHERE ("users"."age" <= 25)
 ```
 
-**Opposite: `gteq` (greater than or equal to)**
+**Opposite: `gt` (greater than)**
 
 ## in
 
