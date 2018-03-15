@@ -223,3 +223,33 @@ The `null` predicate returns all records where a field is null:
 ```
 
 **Opposite: `not_null`**
+
+# URL parameter structure
+
+The search parameters are passed to ransack as a hash. The URL representation of this hash uses the bracket notation: ```hash_name[key]=value```. The hash_name is the parameter which is defined in the controller, for instance ```q```. The key is the attribute and search predicate compound, for instance ```first_name_cont```, the value is the search parameter. When searching without using the search form helpers this URL structure needs to be created manually.
+
+For example, the URL layout for searching and sorting users could looks like this:
+
+```
+/users.json?q[first_name_cont]=pete&q[last_name_cont]=jack&q[s]=created_at+desc
+```
+
+_Note that the sorting parameter ```s``` is nested within the ```q``` hash._
+
+When using JavaScript to create such a URL, a matching jQuery request could look like this:
+
+```javascript
+$.ajax({
+  url: "/users.json",
+  data: {
+    q: {
+      first_name_cont: "pete",
+      last_name_cont: "jack",
+      s: "created_at desc"
+    }
+  },
+  success: function (data){
+    console.log(data);
+  }
+});
+```
