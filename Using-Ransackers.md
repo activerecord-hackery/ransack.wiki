@@ -46,7 +46,7 @@ in the view:
 Ransack.configure do |config|
   config.add_predicate 'date_equals',
   arel_predicate: 'eq',
-  formatter: proc { |v| v.utc.to_date }, #The db will store the UTC time.
+  formatter: proc { |v| v.to_date }
   validator: proc { |v| v.present? },
   type: :string
 end
