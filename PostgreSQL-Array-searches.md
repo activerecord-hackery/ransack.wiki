@@ -1,0 +1,1 @@
+https://github.com/activerecord-hackery/ransack/issues/321
