@@ -10,3 +10,8 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
   * [[Using Ransackers]] - Adding custom search functionality via access to ARel predicates
   * [[Merging Searches]] - Filtering across multiple searches in a single query
   * [[Polymorphic Searches]] - Correctly specifying search keys with polymorphic searches
+
+## Related gems
+
+- [https://github.com/richardrails/ransack_memory](Ransack Memory) Save and autoloading search params into session
+- [https://github.com/ndbroadbent/ransack_ui](Ransack UI) Framework for building a search UI with Ransack 
