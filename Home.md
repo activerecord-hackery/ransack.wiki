@@ -15,6 +15,7 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
 
 [[PostgreSQL Array searches]]   
 [Avoid N+1](https://dev.to/husteadrobert/avoid-ransacks-n1-pitfall-33of)
+[Filter with paging](https://nicholaide.github.io/ransack/2016/11/26/ransack-pagination.html)
 
 ## Related gems
 
