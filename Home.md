@@ -26,4 +26,4 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
 ## Related gems
 
 - [Ransack Memory](https://github.com/richardrails/ransack_memory) Save and autoloading search params into session    
-- [Ransack UI](https://github.com/ndbroadbent/ransack_ui) Framework for building a search UI with Ransack **Seems Abandoned**
+- [Ransack UI](https://github.com/ndbroadbent/ransack_ui) Framework for building a search UI with Ransack - **Seems Abandoned**
