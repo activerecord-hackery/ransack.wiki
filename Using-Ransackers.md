@@ -61,6 +61,29 @@ ransacker :created_at, type: :date do
   Arel.sql('date(created_at)')
 end
 ```
+
+#### 2.2. Postgresql with time zones
+
+If you're using different time zones for Rails and Postgresql you should expect to have some problems using the above solution.
+Example:
+- Rails at GMT -03:00
+- Postgresql at GMT -00:00 (UTC)
+
+A timestamp like `2019-07-18 01:21:29.826484` will be truncated to `2019-07-18`.
+But for your Rails application `2019-07-18 01:21:29.826484` is `2019-07-17 22:21:29.826484` at your time zone (GMT -03:00). So it should be truncated to `2019-07-17` instead.
+
+
+So, you should convert the timestamp to your current Rails time zone before extracting the date.
+
+```ruby
+# in the model:
+ransacker :created_at, type: :date do
+  Arel.sql("date(created_at at time zone 'UTC' at time zone '#{Time.zone.name}")
+end
+```
+
+Note that `Time.zone.name` should return a time zone string suitable for Postgresql.
+
 ### _3. Search for a key in an hstore column (in this example, searching an hstore column called `properties` for records containing a key called `link_type`):_
 
 For anything up to and including Rails 4.1, add this to your model
