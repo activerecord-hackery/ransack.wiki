@@ -1,1 +1,1 @@
-copyright@ransacks
+copyright@ransack
