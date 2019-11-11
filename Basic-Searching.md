@@ -139,16 +139,39 @@ The `cont_all` predicate returns all records where a field contains all of the g
 **Opposite: `not_cont_all`**
 
 
-## i_cont (work-in-progress, don't use yet)
+## i_cont
 
 The `i_cont` case-insensitive predicate returns all records where a field contains a given value and ignores case:
 
 ```ruby
 >> User.ransack(first_name_i_cont: 'Rya').result.to_sql
-=> SELECT "users".* FROM "users"  WHERE (UPPER("users"."first_name") LIKE UPPER('%Rya%'))
+=> SELECT "users".* FROM "users"  WHERE (LOWER("users"."first_name") LIKE '%rya%')
 ```
 
-**Opposite: `i_not_cont`**
+**Opposite: `not_i_cont`**
+
+## i_cont_any
+
+The `i_cont_any` case-insensitive predicate returns all records where a field contains any of the given values and ignores case:
+
+```ruby
+>> User.ransack(first_name_i_cont_any: %w(Rya Lis)).result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ((LOWER("users"."first_name") LIKE '%rya%' OR LOWER("users"."first_name") LIKE '%lis%'))
+```
+
+**Opposite: `not_i_cont_any`**
+
+
+## i_cont_all
+
+The `i_cont_all` case-insensitive predicate returns all records where a field contains all of the given values and ignores case:
+
+```ruby
+>> User.ransack(city_i_cont_all: %w(Grand Rapids)).result.to_sql
+=> SELECT "users".* FROM "users"  WHERE ((LOWER("users"."city") LIKE '%grand%' AND LOWER("users"."city") LIKE '%rapids%'))
+```
+
+**Opposite: `not_i_cont_all`**
 
 ## start (starts with)
 
