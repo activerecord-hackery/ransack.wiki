@@ -18,6 +18,9 @@ Ransack.configure do |config|
     compounds: true,
     # Force a specific column type for type-casting of supplied values.
     # (Default: use type from DB column)
+    case_insensitive: true,
+    # Use LOWER(column on database).
+    # (Default: false)
     type: :string
 end
 ```
