@@ -78,7 +78,7 @@ So, you should convert the timestamp to your current Rails time zone before extr
 ```ruby
 # in the model:
 ransacker :created_at, type: :date do
-  Arel.sql("date(created_at at time zone 'UTC' at time zone '#{Time.zone.name}")
+  Arel.sql("date(created_at at time zone 'UTC' at time zone '#{Time.zone.name}')")
 end
 ```
 
