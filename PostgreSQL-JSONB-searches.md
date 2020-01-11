@@ -2,7 +2,7 @@ see https://github.com/activerecord-hackery/ransack/issues/1014
 
 ## Searching within a specific JSONB key
 
-If your table has a JSONB column (`json_data`), and we want to search for values for key `key`
+If your table has a JSONB column (`json_data`), and we want to search for values within key `key`
 
 ```json
 {"key": "my value", "another_key": "my other value"}
