@@ -18,10 +18,10 @@ Ransack.configure do |config|
     compounds: true,
     # Force a specific column type for type-casting of supplied values.
     # (Default: use type from DB column)
-    case_insensitive: true,
+    type: :string,
     # Use LOWER(column on database).
     # (Default: false)
-    type: :string
+    case_insensitive: true
 end
 ```
 You can check all Arel predicates [here](http://www.rubydoc.info/github/rails/arel/master/Arel/Predications).
