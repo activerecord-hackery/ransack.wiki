@@ -1,42 +1,33 @@
-see https://github.com/activerecord-hackery/ransack/issues/1014
+## Using a fixed key 
 
-## Searching within a specific JSONB key
+See here for searching on a fixed key in a JSONB column: https://github.com/activerecord-hackery/ransack/wiki/Using-Ransackers#3-search-on-a-fixed-key-in-a-jsonb--hstore-column
 
-If your table has a JSONB column (`json_data`), and we want to search for values within key `key`
+## Using the JSONB contains operator
 
-```json
-{"key": "my value", "another_key": "my other value"}
-```
+To fully use the power of the JSONB column you may want to filter on any key though:
 
+Install the [ActiveRecordExtended](https://github.com/GeorgeKaraszi/ActiveRecordExtended) gem to add the `contains` arel predicate to your project. It let's you use the [Postgres contains operator @>](https://www.postgresql.org/docs/12/functions-json.html#FUNCTIONS-JSONB-OP-TABLE).
+
+Add a custom predicate in the `config/initializers/ransack.rb` file:
 ```ruby
-# Table name: contacts
-#
-# id                      :integer          not null, primary key
-# json_data               :jsonb
-#
-class Contact < ApplicationRecord
-   ransacker :json_key do |parent|
-    Arel::Nodes::InfixOperation.new('->>', parent.table[:json_data], Arel::Nodes.build_quoted("key"))
-  end
+Ransack.configure do |config|
+  config.add_predicate 'jcont', arel_predicate: 'contains', formatter: proc { |v| JSON.parse(v) }
 end
-
-Contact.all.ransack("json_key_cont" => "my")
 ```
 
-Will generate
+Now you can ransack the JSONB columns using the _jcont predicate. For example the Person model has a `data` JSONB column, find entries where the column contains the {"group": "experts"} key-value pair:
 
-`SELECT "contacts".* FROM "contacts" WHERE ("contacts"."json_data"->>'json_key' ILIKE '%my%')`
+    Person.ransack(data_jcont: '{"group": "experts"}').result.to_sql
 
-## Searching anywhere inside the JSONB
+    SELECT "persons".* FROM "persons" WHERE "persons"."data" @> '"{\"group\": \"experts\"}"'
 
-If you want to search for anywhere within your JSONB, not within a specific key
+If you have a GIN index on that column, the database will quickly be able to find that result.
+
+## Treating the column as a string 
+
+Warning: This method converts the column to a string and matches the given string to the result. This will be slow on large data_sets and does not make good use of the JSONB capabilities of Postgres, such as indexes.
 
 ```ruby
-# Table name: contacts
-#
-# id                      :integer          not null, primary key
-# json_data               :jsonb
-#
 class Contact < ApplicationRecord
   ransacker :within_json do |parent|
     Arel.sql("table.jsonb_data::text")
