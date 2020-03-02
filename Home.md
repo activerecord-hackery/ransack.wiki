@@ -15,14 +15,12 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
 
 
 ## How Tos
-
-[[PostgreSQL Array searches]] - search within PostgreSQL arrays
-[[PostgreSQL JSONB searches]] - search within PostgreSQL JSON/B
-[Avoid N+1](https://dev.to/husteadrobert/avoid-ransacks-n1-pitfall-33of)    
-[Filter and paging with Kaminari](https://gist.github.com/MyklClason/e4dc96fd0e009b7b3a9c84ddbb1e11d2)    
-[Filter and paging with Will Paginate](https://nicholaide.github.io/ransack/2016/11/26/ransack-pagination.html)    
-[Filter and paging with Kaminari](https://techbrownbags.wordpress.com/2014/01/17/rails-ajax-search-sort-paginate-with-ransack-kaminari/)     
-[Build your own ActiveAdmin filters with Ransack](https://www.viget.com/articles/how-to-build-your-own-filters-with-ransack/)
+[[PostgreSQL Array searches]] - search within PostgreSQL arrays   
+[[PostgreSQL JSONB searches]] - search within PostgreSQL JSON/B   
+[Avoid N+1](https://dev.to/husteadrobert/avoid-ransacks-n1-pitfall-33of)   
+[Filter and paging with Kaminari](https://gist.github.com/MyklClason/e4dc96fd0e009b7b3a9c84ddbb1e11d2)   
+[Filter and paging with Will Paginate](https://nicholaide.github.io/ransack/2016/11/26/ransack-pagination.html)   [Filter and paging with Kaminari](https://techbrownbags.wordpress.com/2014/01/17/rails-ajax-search-sort-paginate-with-ransack-kaminari/)   
+[Build your own ActiveAdmin filters with Ransack](https://www.viget.com/articles/how-to-build-your-own-filters-with-ransack/)   
 
 ## Related gems
 
