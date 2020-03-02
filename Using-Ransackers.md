@@ -84,7 +84,9 @@ end
 
 Note that `Time.zone.name` should return a time zone string suitable for Postgresql.
 
-### _3. Search for a key in an hstore column (in this example, searching an hstore column called `properties` for records containing a key called `link_type`):_
+### _3. Search on a fixed key in a jsonb / hstore column:_
+
+In this example, we are searching a table with a column called `properties` for records containing a key called `link_type`.
 
 For anything up to and including Rails 4.1, add this to your model
 ```ruby
