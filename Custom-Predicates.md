@@ -24,4 +24,4 @@ Ransack.configure do |config|
     case_insensitive: true
 end
 ```
-You can check all Arel predicates [here](http://www.rubydoc.info/github/rails/arel/master/Arel/Predications).
+You can check all Arel predicates [here](https://www.rubydoc.info/github/rails/arel/Arel/Predications).
