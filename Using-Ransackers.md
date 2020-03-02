@@ -105,6 +105,8 @@ In the view, with a search on `link_type_eq` using a collection select (for exam
 SELECT * FROM "foos" WHERE "foos"."properties" ->> 'link_type' = 'twitter';
 ```
 
+To use the JSONB contains operator @> see here: [[PostgreSQL JSONB searches]].
+
 ### _4. Convert an `integer` database field to a `string` in order to be able to use a `cont` predicate (instead of the usual `eq` which works out of the box with integers) to find all records where an integer field (`id` in this example) **contains** an input string:_
 
 Simple version, using PostgreSQL:
