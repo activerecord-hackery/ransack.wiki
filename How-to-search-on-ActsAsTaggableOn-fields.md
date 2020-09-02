@@ -20,9 +20,9 @@ When you're writing a `Ransack` search form, you can choose any of the following
 
 ```
 <%= search_form_for @search do |f| %>
-  <%= f.text_field :projects_in   %> <!-- option a -->
-  <%= f.text_field :projects_eq   %> <!-- option b -->
-  <%= f.text_field :projects_cont %> <!-- option c -->
+  <%= f.text_field :projects_name_in   %> <!-- option a -->
+  <%= f.text_field :projects_name_eq   %> <!-- option b -->
+  <%= f.text_field :projects_name_cont %> <!-- option c -->
 <% end %>
 ```
 
