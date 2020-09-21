@@ -3,7 +3,7 @@ chances are you might want to search on tagged fields.
 
 Suppose you have this model:
 
-```
+```rb
 class Task < ApplicationRecord
   acts_as_taggable_on :projects
 end
@@ -11,14 +11,14 @@ end
 
 and you have the following two instances of `Task`:
 
-```
+```rb
 { id: 1, name: 'Clean up my room',        projects: [ 'Home', 'Personal' ] }
 { id: 2, name: 'Complete math exercises', projects: [ 'Homework', 'Study' ] }
 ```
 
 When you're writing a `Ransack` search form, you can choose any of the following options:
 
-```
+```erb
 <%= search_form_for @search do |f| %>
   <%= f.text_field :projects_name_in   %> <!-- option a -->
   <%= f.text_field :projects_name_eq   %> <!-- option b -->
