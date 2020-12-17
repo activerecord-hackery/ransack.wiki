@@ -286,6 +286,8 @@ In the view:
 
 ### _10. Search for a translated value in a jsonb column:_
 
+_Note: There is also a gem, [Mobility Ransack](https://github.com/shioyama/mobility-ransack), which allows you to search on translated attributes independent of their storage backend._
+
 This will work with any `jsonb` data type. In this case I have a column translated with [Mobility](https://github.com/shioyama/mobility) called `name` with the value `{'en': "Hello", 'es': "Hola"}`.
 
 ```ruby
