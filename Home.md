@@ -23,5 +23,6 @@ Ransack is a rewrite of [MetaSearch](https://github.com/activerecord-hackery/met
 * [Build your own ActiveAdmin filters with Ransack](https://www.viget.com/articles/how-to-build-your-own-filters-with-ransack/)   
 
 ## Related gems
-* [Ransack Memory](https://github.com/richardrails/ransack_memory) Save and autoloading search params into session    
+* [Ransack Memory](https://github.com/richardrails/ransack_memory) Save and autoloading search params into session
+* [Mobility Ransack](https://github.com/shioyama/mobility-ransack) Search on translated attributes with [Mobility](https://github.com/shioyama/mobility)
 * [Ransack UI](https://github.com/ndbroadbent/ransack_ui) Framework for building a search UI with Ransack - **Seems Abandoned**
