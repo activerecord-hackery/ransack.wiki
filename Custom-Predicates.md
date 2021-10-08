@@ -25,3 +25,23 @@ Ransack.configure do |config|
 end
 ```
 You can check all Arel predicates [here](https://github.com/rails/rails/blob/main/activerecord/lib/arel/predications.rb).
+
+If Arel does not have the predicate you are looking for, consider monkey patching it:
+
+```ruby
+# config/initializers/ransack.rb
+
+module Arel
+  module Predications
+    def gteq_or_null(other)
+      left = gteq(other)
+      right = eq(nil)
+      left.or(right)
+    end
+  end
+end
+
+Ransack.configure do |config|
+  config.add_predicate 'gteq_or_null', arel_predicate: 'gteq_or_null'
+end
+```
